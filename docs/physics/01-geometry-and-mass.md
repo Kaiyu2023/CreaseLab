@@ -19,6 +19,11 @@ affect the balance point?
 
 Take a directed edge from $u=(x_i,y_i)$ to $v=(x_{i+1},y_{i+1})$ and
 join both ends to the origin. How much area does this triangle enclose?
+
+![Triangle Ouv has base Ou and perpendicular height h. The two triangles on the right traverse their shared diagonal in opposite directions.](figures/shoelace.svg)
+
+On the left, take the segment from the origin $O$ to $u$ as the base.
+The dashed line shows the perpendicular height $h$ from $v$.
 A perpendicular to $u$ is $(-y_i,x_i)$. Divide it by the length of $u$
 to obtain a unit normal. The dot product of $v$ with that normal gives
 the signed height. Multiplying by half the base length cancels the divisor.
@@ -32,7 +37,12 @@ $$
 The determinant on the right also works when one endpoint is the origin.
 In our downward $y$ convention a clockwise walk on the page is positive.
 
-Walk once around a simple polygon, wrapping the final index back to zero.
+On the right, trace $O \to u \to v \to O$, then $O \to v \to w \to O$.
+The first triangle ends with $v \to O$ and the second starts with
+$O \to v$. Only the four outer edges remain when these cancel.
+
+The same idea works for any simple polygon. Walk around its boundary,
+wrapping the final index back to zero.
 Each spoke between the origin and a vertex appears in opposite directions
 in neighbouring triangles. These internal edges cancel, leaving exactly
 the polygon boundary. The signs subtract excess coverage even for a
