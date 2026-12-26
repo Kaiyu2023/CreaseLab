@@ -152,11 +152,11 @@ it into two triangles of area $2.5$ each.
 ### Connecting the two calculations
 
 Turn the **first** vector clockwise by 90° and take the dot product with
-the second. Expanding the components gives exactly the same number.
+the second. Expanding the dot product gives the 2D cross product.
 
 $$
 u^\perp\cdot v=(-u_y,u_x)\cdot(v_x,v_y)
-=u_xv_y-u_yv_x=\operatorname{cross}_{2D}(u,v).
+=u_xv_y-u_yv_x.
 $$
 
 The turned vector still has the length of the base. Its dot product
