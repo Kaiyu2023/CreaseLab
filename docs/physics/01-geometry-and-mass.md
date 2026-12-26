@@ -25,10 +25,10 @@ $0 \le y \le 210$ in millimetres.
 Take a directed edge from $u=(x_i,y_i)$ to $v=(x_{i+1},y_{i+1})$ and
 join both ends to the origin. How much area does this triangle enclose?
 
-![With O at the top left, u, v and w lie inside the sheet. The left diagram shows the height from v to Ou. The right shows opposite directions along Ov.](figures/shoelace.svg)
+![The triangle on A4 paper has base Ou. The dashed height h from v meets the base at a right angle.](figures/triangle-height.svg)
 
-On the left, the orange line is the height of the triangle. Why can't
-we just use the $y$ coordinate of $v$? That would measure straight down.
+The orange line is the height of the triangle. Why can't we just use
+the $y$ coordinate of $v$? That would measure straight down.
 The height must meet the chosen base at a right angle.
 
 ![The same point v is 180 mm below the horizontal axis but only 126.49 mm from the sloping base Ou.](figures/projection.svg)
@@ -88,9 +88,13 @@ $$
 
 ### Adding signed triangles
 
-In the two-triangle diagram above, trace $O \to u \to v \to O$, then $O \to v \to w \to O$.
-The first triangle ends with $v \to O$ and the second starts with
-$O \to v$. Only the four outer edges remain when these cancel.
+![Two triangles traverse Ov in opposite directions. After the shared edge cancels, the outline runs from O through u, v and w back to O.](figures/signed-triangles.svg)
+
+Follow the arrows on the left. Trace the upper triangle
+$O \to u \to v \to O$, then the lower triangle $O \to v \to w \to O$.
+The first path ends with
+$v \to O$ and the second begins with $O \to v$. These two steps
+cancel, leaving the four outer edges on the right.
 
 The same idea works for any simple polygon. Walk around its boundary,
 wrapping the final index back to zero.

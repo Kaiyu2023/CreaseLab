@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340">
-  <title>Signed triangles on landscape A4 paper</title>
-  <desc>Each sheet has its origin O at the top left, x pointing right and y down. Triangle Ouv has base Ou and perpendicular height h from v. The adjacent triangle Ovw follows the shared diagonal in the opposite direction.</desc>
-  <rect width="800" height="340" fill="#f7fafc"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="306" viewBox="0 0 800 306">
+  <title>Adding signed triangles on A4 paper</title>
+  <desc>The two triangles follow their shared diagonal in opposite directions. The resulting outline follows O, u, v, w and returns to O.</desc>
+  <rect width="800" height="306" fill="#f7fafc"/>
   <defs>
     <path id="arrow" d="M8 0L-6 -6V6Z"/>
     <!-- Local coordinates in millimetres, measured from the front left. -->
@@ -32,22 +32,10 @@
   </defs>
   <g fill="#17354d" font-family="Arial, sans-serif" text-anchor="middle" font-size="18">
     <g font-size="20" font-weight="bold">
-      <text x="200" y="30">One directed edge</text>
-      <text x="600" y="30">Two adjacent triangles</text>
+      <text x="200" y="28">Two triangle boundaries</text>
+      <text x="600" y="28">One outer boundary</text>
     </g>
-    <g transform="translate(50 65)">
-      <use href="#sheet"/>
-      <use href="#triangle"/>
-      <text transform="translate(124 29) rotate(18.435)">Base</text>
-      <!-- The foot (180, 60) lies on Ou. The height vector is (-40, 120). -->
-      <g stroke="#984508" fill="none" stroke-width="2.5">
-        <path d="M180 60L140 180" stroke-dasharray="6 4"/>
-        <path d="M168 56L164 68L176 72" stroke-width="2"/>
-      </g>
-      <text x="143" y="119" font-style="italic" font-weight="bold" fill="#984508">h</text>
-    </g>
-    <text x="200" y="320">Area = ½ × base × height</text>
-    <g transform="translate(450 65)">
+    <g transform="translate(45 57)">
       <use href="#sheet"/>
       <path d="M0 0L140 180L48 153Z" fill="#ffe2be" stroke="#155d65" stroke-width="2.5" stroke-linejoin="round"/>
       <use href="#triangle"/>
@@ -64,6 +52,24 @@
         <use href="#arrow" transform="translate(29 12)"/>
       </g>
     </g>
-    <text x="600" y="320">The shared edge cancels.</text>
+    <g transform="translate(445 57)">
+      <use href="#sheet"/>
+      <path d="M0 0L240 80L140 180L48 153Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#155d65">
+        <circle cx="0" cy="0" r="3"/>
+        <circle cx="240" cy="80" r="3"/>
+        <circle cx="140" cy="180" r="3"/>
+        <circle cx="48" cy="153" r="3"/>
+        <use href="#arrow" transform="translate(120 40) rotate(18.435)"/>
+        <use href="#arrow" transform="translate(190 130) rotate(135)"/>
+        <use href="#arrow" transform="translate(94 166.5) rotate(-163.64)"/>
+        <use href="#arrow" transform="translate(24 76.5) rotate(-107.42)"/>
+      </g>
+      <g font-style="italic" font-size="21" font-weight="bold">
+        <text x="257" y="85">u</text>
+        <text x="151" y="201">v</text>
+        <text x="38" y="174">w</text>
+      </g>
+    </g>
   </g>
 </svg>
