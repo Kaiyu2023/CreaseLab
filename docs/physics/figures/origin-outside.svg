@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320">
+  <title>When the origin lies outside the rectangle</title>
+  <desc>O lies 2 mm left of the midpoint of DA. The triangles on AB, BC and CD cover 15 square millimetres. The anticlockwise triangle ODA subtracts the hatched 3 square millimetres outside the rectangle.</desc>
+  <rect width="840" height="320" fill="#f7fafc"/>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#ffdfb6"/>
+      <path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="#c47229" stroke-width="1.5"/>
+    </pattern>
+    <g id="labels" font-size="18">
+      <text x="-16" y="97" fill="#a43815">O</text>
+      <circle cx="0" cy="90" r="5" fill="#a43815"/>
+      <text x="120" y="-10">A</text>
+      <text x="374" y="4">B</text>
+      <text x="374" y="186">C</text>
+      <text x="120" y="202">D</text>
+      <text x="240" y="-10">4 mm</text>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" fill="#17354d" font-size="20" text-anchor="middle" font-weight="bold">
+    <text x="210" y="32">Add the three positive areas</text>
+    <text x="630" y="32">Subtract the excess</text>
+    <g transform="translate(32 80)">
+      <path d="M0 90L120 0H360Z" fill="#b5e6de"/>
+      <path d="M0 90L360 0V180Z" fill="#b0d6fa"/>
+      <path d="M0 90L360 180H120Z" fill="#ffdfb6"/>
+      <path d="M0 90L120 0H360V180H120ZM360 0L0 90L360 180" stroke="#16354d" stroke-width="2.3" fill="none"/>
+      <path d="M120 0V180" stroke="#983709" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M6 90H52M106 90H120" stroke="#17354d" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <text x="79" y="95" font-size="16">2 mm</text>
+      <use href="#labels"/>
+      <text x="182" y="30">+3</text>
+      <text x="231" y="97">+9</text>
+      <text x="182" y="166">+3</text>
+      <text x="178" y="224">3 + 9 + 3 = 15 mm²</text>
+    </g>
+    <g transform="translate(452 80)">
+      <rect x="120" width="240" height="180" fill="#c1ebe2" stroke="#16354d" stroke-width="2.5"/>
+      <path d="M0 90L120 180V0Z" fill="url(#hatch)" stroke="#a64206" stroke-width="2.5"/>
+      <path d="M120 74L113 89H127Z" fill="#a64206"/>
+      <use href="#labels"/>
+      <rect x="53" y="75" width="42" height="30" rx="6" fill="#fff4df"/>
+      <text x="74" y="97" fill="#963b05">−3</text>
+      <text x="240" y="97">12 mm²</text>
+      <text x="178" y="224">15 − 3 = 12 mm²</text>
+    </g>
+  </g>
+</svg>

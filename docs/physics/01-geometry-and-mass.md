@@ -240,19 +240,137 @@ $10$ mm².
 
 #### Moving the origin
 
-For example, the corners $(0,0),(4,0),(4,3),(0,3)$ give determinants
-$0,12,12,0$ and area $12$ mm². The first and last edges touch the
-origin, so each contributes a triangle of zero area. The other two
-triangles each cover $6$ mm². A zero contribution from one edge does
-not make the whole polygon degenerate. Keep the signs until the end
-so overlapping contributions can cancel on more complicated shapes.
+Keep a 4 mm by 3 mm rectangle fixed. Walk clockwise from $A$ through
+$B$, $C$ and $D$ back to $A$. Keep the axes pointing right and down.
+What changes if we measure the vertices from a different point $O$?
 
-Now measure the same rectangle from its
-centre, keeping the axes parallel. The top left corner now has coordinates
-$(-2,-1.5)$ mm. Each edge gives a determinant of $6$, so the total
-area is still $4\cdot6/2=12$ mm². Moving the origin changes the individual
-triangle contributions, but the changes cancel around the closed boundary.
-We keep the front left corner of the sheet as our reference for fabrication.
+##### From a corner to the centre
+
+![At corner A the signed triangle areas are 0, 6, 6 and 0. At the centre all four are 3. Both sums are 12 square millimetres.](figures/origin-inside.svg)
+
+At $O=A$, the corners are $(0,0),(4,0),(4,3),(0,3)$ in millimetres.
+The determinants are $0,12,12,0$. Halve each to get the signed triangle
+areas. The edges touching $O$ contribute zero and the diagonal splits
+the rectangle into two equal halves.
+
+Move $O$ to the centre. Now $A=(-2,-1.5)$ and each determinant is $6$.
+The top and left triangles each gain $3$ mm². The right and bottom
+triangles each lose $3$ mm².
+
+Why do the gains and losses match? Place $O$ anywhere inside the
+rectangle, $h$ millimetres below the top edge. The top and bottom
+triangles have equal bases of 4 mm. Their heights add up to 3 mm,
+so their combined area in square millimetres is always
+
+$$
+\frac12\cdot4h+\frac12\cdot4(3-h)=2h+6-2h=6.
+$$
+
+The left and right triangles have bases of 3 mm and their heights add
+up to 4 mm. They supply the other $6$ mm².
+
+##### Outside the rectangle
+
+Move $O$ to a point 2 mm to the left of the midpoint of $DA$.
+The vertical dashed line in the left panel marks the edge $DA$.
+
+![The first three triangles cover 15 square millimetres. The final triangle ODA removes the hatched 3 square millimetres to the left of the rectangle.](figures/origin-outside.svg)
+
+The top and bottom triangles still contribute $3$ mm² each. The right
+edge $BC$ is now $2+4=6$ mm from $O$, so $OBC$ contributes
+$\frac12\cdot3\cdot6=9$ mm². Together they cover $15$ mm².
+
+The last edge still runs from $D$ to $A$. From this new origin the
+path $O \to D \to A \to O$ is anticlockwise. Its signed area is
+$-\frac12\cdot3\cdot2=-3$ mm². That subtracts exactly the hatched
+triangle, leaving $3+9+3-3=12$ mm².
+
+##### Why it works for any closed polygon
+
+A rectangle has equal opposite sides. A general polygon may have none.
+What every closed walk shares is **zero net displacement**. Every step
+to the right is balanced by travel to the left over the whole walk.
+The same holds for steps up and down.
+
+Move the origin $a$ units right and $b$ units down. A prime marks a
+coordinate measured from the new origin. Each vertex stays put, so
+$x'_i=x_i-a$ and $y'_i=y_i-b$. Substitute these into the determinant
+for edge $i$.
+
+$$
+d'_i=(x_i-a)(y_{i+1}-b)-(y_i-b)(x_{i+1}-a).
+$$
+
+Expand both products. The two $ab$ terms cancel. Group the original
+determinant $d_i$ and the remaining terms.
+
+$$
+d'_i=d_i+b(x_{i+1}-x_i)-a(y_{i+1}-y_i).
+$$
+
+Read the two differences as the horizontal and vertical steps along
+this edge. Add the horizontal steps from $i=0$ to $n-1$.
+
+$$
+\sum_{i=0}^{n-1}(x_{i+1}-x_i)
+=(x_1-x_0)+(x_2-x_1)+\cdots+(x_n-x_{n-1})
+=x_n-x_0=0.
+$$
+
+Every intermediate coordinate appears once with each sign. The last
+step returns to $P_n=P_0$, just as `(i + 1) % n` returns to index zero
+in the [Rust loop](#from-one-triangle-to-a-polygon). The vertical steps
+also sum to zero. Consequently,
+
+$$
+\sum_i d'_i=\sum_i d_i+b\cdot0-a\cdot0=\sum_i d_i.
+$$
+
+Halving both sides gives $A'_s=A_s$. This is **translation invariance**.
+It holds for the signed sum of any closed polygon. For a simple polygon,
+taking the absolute value gives the same geometric area in either frame.
+
+##### Why Rust uses the first vertex
+
+The proof assumes exact arithmetic. The `f64` type keeps a limited number of
+significant digits. When coordinates are large, the two products in
+a determinant can round before we subtract them. Their small difference
+may then lose much of its accuracy.
+
+Consider a deliberately extreme test. Place the same 4 mm by 3 mm
+rectangle with its top left corner at $(L,L)$, where $L=10^9$ mm.
+All four corners are exactly representable. One product for edge $BC$ is
+
+$$
+(L+4)(L+3)=L^2+7L+12.
+$$
+
+Near $10^{18}$, adjacent `f64` values are 128 apart. The product rounds
+to $L^2+7L$, losing the 12. The same product occurs again for $CD$.
+Together those two lost terms account for the entire doubled area.
+
+| Rust calculation | Signed determinants in mm² | Area |
+| --- | --- | ---: |
+| Earlier loop with the original coordinates | $-4L$, $3L$, $4L$, $-3L$ | 0 mm² |
+| Core with the first vertex as origin | 0, 12, 12, 0 | 12 mm² |
+
+The [core](../../creaselab-core/src/geometry.rs) chooses the first vertex
+because it is already available and lies on the panel. Subtracting it
+before multiplying keeps each component within the panel's width or
+length. Here the largest coordinate becomes just 4 mm.
+
+```rust
+let origin = at(0);
+// Inside the loop, a and b are the endpoints of the current edge.
+let u = a - origin;
+let v = b - origin;
+let weight = finite(u.cross(v))?;
+twice_area += weight;
+```
+
+This local calculation can reduce rounding error. It cannot recover
+detail already lost when storing the input coordinates. We still report
+positions relative to the front left of the sheet.
 
 ## Where is the geometric centre?
 

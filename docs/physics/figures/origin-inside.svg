@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350">
+  <title>From a corner to the centre</title>
+  <desc>Moving O from A to the centre replaces two triangles of area 6 and two of area zero with four triangles of area 3. The total is 12 square millimetres in both cases.</desc>
+  <rect width="840" height="350" fill="#f7fafc"/>
+  <defs>
+    <g id="box">
+      <path d="M0 0H280V210H0Z" fill="none" stroke="#17354d" stroke-width="2.5"/>
+      <g font-size="18">
+        <text x="297" y="4">B</text>
+        <text x="297" y="218">C</text>
+        <text x="-15" y="218">D</text>
+        <text x="140" y="-10">4 mm</text>
+        <text transform="translate(-17 105) rotate(-90)">3 mm</text>
+      </g>
+    </g>
+  </defs>
+  <g fill="#17354d" font-family="Arial, sans-serif" text-anchor="middle" font-size="20" font-weight="bold">
+    <text x="210" y="32">Origin at corner A</text>
+    <text x="630" y="32">Origin at the centre</text>
+    <g transform="translate(70 78)">
+      <path fill="#b0d6fa" d="M0 0H280V210Z"/>
+      <path fill="#ffdfb6" d="M0 0V210H280Z"/>
+      <path d="M0 0L280 210" stroke="#17354d" stroke-width="2"/>
+      <use href="#box"/>
+      <text x="-2" y="-12" fill="#a43815" font-size="18">O = A</text>
+      <circle r="6" fill="#a43815"/>
+      <text x="188" y="70">+6</text>
+      <text x="92" y="147">+6</text>
+      <text x="140" y="251">0 + 6 + 6 + 0 = 12 mm²</text>
+    </g>
+    <g transform="translate(490 78)">
+      <path fill="#b0d6fa" d="M140 105L280 0V210Z"/>
+      <path fill="#ffdfb6" d="M140 105L280 210H0Z"/>
+      <path fill="#b5e6de" d="M140 105L0 0H280Z"/>
+      <path fill="#dfd3fa" d="M140 105L0 0V210Z"/>
+      <path d="M0 0L280 210M280 0L0 210" stroke="#17354d" stroke-width="2"/>
+      <use href="#box"/>
+      <text x="-14" y="4" font-size="18">A</text>
+      <circle cx="140" cy="105" r="6" fill="#a43815"/>
+      <text x="140" y="87" fill="#a43815" font-size="18">O</text>
+      <text x="140" y="40">+3</text>
+      <text x="233" y="112">+3</text>
+      <text x="140" y="182">+3</text>
+      <text x="47" y="112">+3</text>
+      <text x="140" y="251">3 + 3 + 3 + 3 = 12 mm²</text>
+    </g>
+  </g>
+</svg>
