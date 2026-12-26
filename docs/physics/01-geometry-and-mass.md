@@ -9,6 +9,12 @@ counting each covered spot once. **Material area** counts every layer at
 that spot. To see the difference, fold a sheet exactly in half. Its
 footprint halves while the amount of paper stays the same.
 
+![Three A4 sheets with the same rear corners marked, cut away or folded inward. Hatching shows the two overlapping layers.](figures/paper-layers.svg)
+
+Trace the outlines of B and C with your finger. They match. Now count
+the layers in each hatched triangle on C. How will that extra paper
+affect the balance point?
+
 ## From a triangle to the shoelace formula
 
 Take a directed edge from $u=(x_i,y_i)$ to $v=(x_{i+1},y_{i+1})$ and
@@ -58,8 +64,15 @@ C=\frac{\sum_i A_i (p_i+p_{i+1})/3}{A_s}
 =\frac{\sum_i d_i(p_i+p_{i+1})}{3\sum_i d_i}.
 $$
 
-The rectangle above gives $C=(2,1.5)$ mm. Reversing the walk negates
-both sums and leaves $C$ unchanged. Zero area makes the division undefined.
+![A diagonal splits a 4 by 3 mm rectangle into two equal triangles. Their centroids lie on opposite sides of the diagonal.](figures/rectangle-centroid.svg)
+
+Each triangle contributes half the area, so the rectangle's centroid
+lies halfway between the two triangle centroids. For example, averaging
+their $x$ coordinates gives $(8/3+4/3)/2=2$ mm. Averaging their $y$
+coordinates gives $(1+2)/2=1.5$ mm.
+
+Reversing the walk negates both sums and leaves $C$ unchanged.
+Zero area makes the division undefined.
 The core uses the first vertex as a local origin and adds it back to the
 centroid. This reduces cancellation when a small panel is far from zero.
 
@@ -108,6 +121,8 @@ $$
 q=a+((p-a)\cdot e)e,\qquad p'=q+(q-p).
 $$
 
+![The left rear corner p reflects across the crease from a to b. The perpendicular from p meets the crease at q, halfway to the folded corner.](figures/corner-reflection.svg)
+
 A second reflection reverses the perpendicular component again. Both
 lengths and unsigned areas survive reflection. In the left rear corner
 the crease joins $(0,140)$ to $(70,210)$. The foot of $(0,210)$ is
@@ -150,6 +165,12 @@ The flaps lie inside the cut footprint of $57470$ mm². Material area
 returns to $62370$ mm² and mass to $4.9896$ g. The flaps still sit behind
 the cut sheet's centre, so restoring them moves the balance rearwards
 relative to B. Predicting flight duration requires more information.
+
+![On a magnified scale, B balances 98.04 mm from the front, C at 103.17 mm and A at 105.00 mm.](figures/balance-points.svg)
+
+The plot enlarges the 97–106 mm section of each sheet's centreline.
+The dashed horizontal line marks the original balance point. Cutting
+moves it forwards by 6.96 mm, while folding moves it forwards by 1.83 mm.
 
 ## Try it
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="322" viewBox="0 0 800 322">
+  <title>Reflecting the left rear corner across its crease</title>
+  <desc>The crease from a to b bisects the perpendicular segment from p to its image p′ at q. The lower left triangle folds onto the upper right triangle.</desc>
+  <rect width="800" height="322" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#17354d">
+    <path d="M80 49H304V273Z" fill="#d6efed" stroke="#155d65" stroke-width="2"/>
+    <path d="M80 49V273H304Z" fill="#ffe2be" stroke="#984508" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M80 49L304 273" stroke="#17354d" stroke-width="3"/>
+    <g transform="translate(192 161) rotate(-45)" stroke="#a64206" stroke-width="2.5" fill="none">
+      <path d="M-158.4 0H150M-79 -8V8M79 -8V8"/>
+      <path d="M154 0L141 -6V6Z" fill="#a64206"/>
+      <path d="M-15 0V-15H0" stroke="#17354d" stroke-width="2"/>
+    </g>
+    <circle cx="80" cy="49" r="4"/>
+    <circle cx="304" cy="273" r="4"/>
+    <circle cx="192" cy="161" r="5"/>
+    <circle cx="80" cy="273" r="5" fill="#a64206"/>
+    <circle cx="304" cy="49" r="5" fill="#a64206"/>
+    <g font-style="italic" font-weight="bold" font-size="22">
+      <text x="57" y="41">a</text>
+      <text x="313" y="291">b</text>
+      <text x="214" y="167">q</text>
+      <text x="57" y="294" fill="#a64206">p</text>
+      <text x="313" y="41" fill="#a64206">p′</text>
+    </g>
+    <text x="192" y="34" text-anchor="middle">70 mm</text>
+    <text transform="translate(61 161) rotate(-90)" text-anchor="middle">70 mm</text>
+    <text x="395" y="65" font-size="22" font-weight="bold">Left rear corner</text>
+    <text x="395" y="99">The crease through a and b stays fixed.</text>
+    <g font-weight="bold">
+      <text x="395" y="153">p</text>
+      <text x="395" y="190">q</text>
+      <text x="395" y="227">p′</text>
+    </g>
+    <text x="430" y="153">Original corner</text>
+    <text x="430" y="190">Midpoint</text>
+    <text x="430" y="227">Folded corner</text>
+    <text x="620" y="153">(0, 210) mm</text>
+    <text x="620" y="190">(35, 175) mm</text>
+    <text x="620" y="227">(70, 140) mm</text>
+    <text x="395" y="279" fill="#984508">The two marked lengths are equal.</text>
+  </g>
+</svg>

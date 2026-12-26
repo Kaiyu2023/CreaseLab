@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="315" viewBox="0 0 800 315">
+  <title>Balance points along the centreline of each A4 sheet</title>
+  <desc>Enlarged scale from 97 to 106 mm behind the front edge. The cut sheet balances furthest forward, followed by the folded sheet and then the original.</desc>
+  <rect width="800" height="315" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" fill="#17354d" text-anchor="middle">
+    <text x="400" y="32" font-weight="bold" font-size="20">Distance from the front edge (mm)</text>
+    <g font-weight="bold">
+      <text x="240" y="70">A · Original</text>
+      <text x="441" y="70">B · Cut</text>
+      <text x="642" y="70">C · Folded</text>
+    </g>
+    <!-- y = 95 + 21 * (distance in mm - 97). -->
+    <path d="M114 95H747M114 158H747M114 221H747M114 284H747" stroke="#bdcdd6" stroke-width="1.5"/>
+    <path d="M240 95V228M240 251V284M441 95V126M441 150V284M642 95V188M642 212V284" stroke="#8ba0b0" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M111 95V286M104 95H118M104 158H118M104 221H118M104 284H118" stroke="#17354d" stroke-width="2"/>
+    <text x="78" y="101">97</text>
+    <text x="78" y="164">100</text>
+    <text x="78" y="227">103</text>
+    <text x="78" y="290">106</text>
+    <path d="M114 263H747" stroke="#506779" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <g stroke="white" stroke-width="2">
+      <circle cx="240" cy="263" r="9"/>
+      <circle cx="441" cy="116.78" r="9" fill="#155d65"/>
+      <circle cx="642" cy="224.50" r="9" fill="#a64206"/>
+    </g>
+    <g font-size="19" font-weight="bold">
+      <text x="240" y="247">105.00</text>
+      <text x="441" y="145" fill="#155d65">98.04</text>
+      <text x="642" y="207" fill="#984508">103.17</text>
+    </g>
+  </g>
+</svg>
