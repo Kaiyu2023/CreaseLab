@@ -27,25 +27,62 @@ join both ends to the origin. How much area does this triangle enclose?
 
 ![With O at the top left, u, v and w lie inside the sheet. The left diagram shows the height from v to Ou. The right shows opposite directions along Ov.](figures/shoelace.svg)
 
-On the left, take the segment from the origin $O$ to $u$ as the base.
-The dashed line shows the perpendicular height $h$ from $v$.
-A perpendicular to $u$ is $(-y_i,x_i)$. Divide it by the length of $u$
-to obtain a unit normal. The dot product of $v$ with that normal gives
-the signed height. Multiplying by half the base length cancels the divisor.
+On the left, the orange line is the height of the triangle. Why can't
+we just use the $y$ coordinate of $v$? That would measure straight down.
+The height must meet the chosen base at a right angle.
+
+![The same point v is 180 mm below the horizontal axis but only 126.49 mm from the sloping base Ou.](figures/projection.svg)
+
+**Find the direction.** Think of $u$ and $v$ as arrows from $O$.
+Turn the non-zero base vector $u$ clockwise by 90° on the page.
+To get this [perpendicular vector](vector-basics.md#perpendicular-vectors),
+swap the coordinates and negate the new first one. Divide by its length
+to get an arrow of length one, called the unit normal.
 
 $$
-A_i = \frac{1}{2}\lVert u\rVert
-\frac{-y_i x_{i+1}+x_i y_{i+1}}{\lVert u\rVert}
-= \frac{d_i}{2}, \qquad d_i=x_i y_{i+1}-x_{i+1}y_i.
+u^\perp=(-y_i,x_i),\qquad
+\hat n=\frac{u^\perp}{\lVert u\rVert}.
 $$
 
-The determinant on the right also works when one endpoint is the origin.
-In our downward $y$ convention a clockwise walk on the page is positive.
+**Measure the height.** Imagine travelling from $O$ along the base to
+$Q$, then from $Q$ to $v$. Only the second step moves in the direction
+of $\hat n$. The [dot product with a unit vector](vector-basics.md#dot-products-and-projections)
+measures exactly that signed distance. Multiply matching components
+and add them to get
 
-In the left diagram, $u=(240,80)$ and $v=(140,180)$ in millimetres.
-The signed area is $(240\cdot180-80\cdot140)/2=16000$ mm².
+$$
+h=v\cdot\hat n
+=\frac{-y_i x_{i+1}+x_i y_{i+1}}{\lVert u\rVert}.
+$$
 
-On the right, trace $O \to u \to v \to O$, then $O \to v \to w \to O$.
+**Halve the base times the height.** The base length cancels the
+denominator, leaving just two products and a subtraction.
+
+$$
+A_i=\frac12\lVert u\rVert h
+=\frac12 u^\perp\cdot v
+=\frac{d_i}{2},\qquad d_i=x_i y_{i+1}-x_{i+1}y_i.
+$$
+
+This determinant $d_i$ is the [2D cross product](vector-basics.md#cross-products-in-2d-and-3d).
+Give both arrows a third coordinate of zero and their 3D cross product
+is the vector $(0,0,d_i)$. The 2D calculation keeps just its signed
+$z$ component.
+With $y$ pointing down, a clockwise turn gives a positive sign.
+If either endpoint is $O$, the determinant gives zero directly, with
+no need to divide by a zero length.
+
+For $u=(240,80)$ and $v=(140,180)$ in millimetres, the
+[perpendicular height](vector-basics.md#measuring-the-height-of-a-triangle)
+is about $126.49$ mm. Using the coordinates directly avoids rounding it.
+
+$$
+A_i=\frac{240\cdot180-80\cdot140}{2}=16000\ \mathrm{mm}^2.
+$$
+
+### Adding signed triangles
+
+In the two-triangle diagram above, trace $O \to u \to v \to O$, then $O \to v \to w \to O$.
 The first triangle ends with $v \to O$ and the second starts with
 $O \to v$. Only the four outer edges remain when these cancel.
 
@@ -139,8 +176,10 @@ common density cancels and we can use area as the weight.
 A flat 180° fold holds the crease fixed. A moving point keeps its distance
 along the crease and switches sides at the same perpendicular distance.
 For crease endpoints $a,b$, form the unit direction $e=(b-a)/\lVert b-a\rVert$.
-The dot product measures how far along the line to travel from $a$ to
-the perpendicular foot $q$. That foot is halfway between the two positions.
+This time we [project onto the crease](vector-basics.md#dot-products-and-projections).
+The number $(p-a)\cdot e$ tells us how far to travel along it.
+Multiplying by $e$ gives the displacement from $a$ to the perpendicular
+foot $q$, halfway between the two positions.
 
 $$
 q=a+((p-a)\cdot e)e,\qquad p'=q+(q-p).

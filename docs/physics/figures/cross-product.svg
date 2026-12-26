@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <title>Swapping the vectors reverses the 3D cross product</title>
+  <desc>With x right and y down, a clockwise turn from u to v gives a positive z component pointing into the page, shown by a cross. Reversing the order gives a negative component pointing out, shown by a dot.</desc>
+  <rect width="800" height="300" fill="#f7fafc"/>
+  <defs>
+    <!-- u = (3, 1) and v = (1, 2), drawn at 50 pixels per unit. -->
+    <g id="plane">
+      <path d="M0 0L150 50L200 150L50 100Z" fill="#d6efed" stroke="#155d65" stroke-dasharray="6 5" stroke-width="2"/>
+      <path d="M150 50L0 0L50 100" stroke="#155d65" fill="none" stroke-width="3"/>
+      <path d="M0 0L-6 -14H6Z" fill="#155d65" transform="translate(50 100) rotate(-26.565)"/>
+      <path d="M0 0L-14 -6V6Z" fill="#155d65" transform="translate(150 50) rotate(18.435)"/>
+      <circle r="4"/>
+      <g font-style="italic" font-size="20">
+        <text x="-15" y="2">O</text>
+        <text x="160" y="38">u</text>
+        <text x="35" y="115">v</text>
+      </g>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d">
+    <g font-size="21" font-weight="bold">
+      <text x="200" y="32">u × v</text>
+      <text x="600" y="32">v × u</text>
+    </g>
+    <g transform="translate(100 60)">
+      <use href="#plane"/>
+      <path d="M57 19A60.08 60.08 0 0 1 26.87 53.74" fill="none" stroke="#a64206" stroke-width="2.5"/>
+      <path d="M26.87 53.74L34 43L40 53Z" fill="#a64206"/>
+      <circle cx="100" cy="75" r="17" stroke="#17354d" stroke-width="2.5" fill="white"/>
+      <path d="M91 66L109 84M109 66L91 84" stroke="#17354d" stroke-width="3"/>
+    </g>
+    <g transform="translate(500 60)">
+      <use href="#plane"/>
+      <path d="M57 19A60.08 60.08 0 0 1 26.87 53.74" fill="none" stroke="#a64206" stroke-width="2.5"/>
+      <path d="M57 19L59 32L48 28Z" fill="#a64206"/>
+      <circle cx="100" cy="75" r="17" stroke="#17354d" stroke-width="2.5" fill="white"/>
+      <circle cx="100" cy="75" r="5"/>
+    </g>
+    <text x="200" y="247" font-weight="bold">3D · (0, 0, 5)</text>
+    <text x="600" y="247" font-weight="bold">3D · (0, 0, −5)</text>
+    <text x="200" y="277">Into the page · 2D value +5</text>
+    <text x="600" y="277">Out of the page · 2D value −5</text>
+  </g>
+</svg>
