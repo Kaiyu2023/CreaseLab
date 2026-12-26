@@ -374,32 +374,251 @@ positions relative to the front left of the sheet.
 
 ## Where is the geometric centre?
 
-The centroid is the average position of all equal-sized pieces of area.
-For a triangle, slices parallel to one side balance at their midpoints.
-All these midpoints lie along a median, so the centroid lies on every
-median. The average of the three vertices lies two thirds of the way
-from each vertex towards the opposite midpoint. That identifies their
-intersection. Our triangle therefore balances at $(u+v)/3$.
+Imagine cutting the paper into tiny pieces of equal area and marking the
+centre of each piece. Average all the marks, giving each one the same
+weight. As the pieces get finer, the average approaches the **centroid**
+$G=(\bar x,\bar y)$ of the filled shape. For a single layer of uniform
+paper, this is also where the sheet balances.
 
-The **first moment** of area is area times average position. Add the
-signed triangle moments and divide by signed area to get the polygon centre.
+### Why can't we just average the vertices?
+
+Try it on a 4 mm by 3 mm rectangle. Averaging the four corners gives
+$(2,1.5)$ mm, exactly where the two lines of symmetry cross. Now mark
+one more point $E=(1,0)$ on the top edge and include it in the list.
+
+![The same rectangle with four and five boundary points. Adding E moves the orange vertex mean towards E while the blue centroid stays at (2, 1.5).](figures/vertex-average.svg)
+
+The four corners had coordinate sums of 8 and 6. With the extra point
+the average becomes
 
 $$
-C=\frac{\sum_i A_i (p_i+p_{i+1})/3}{A_s}
-=\frac{\sum_i d_i(p_i+p_{i+1})}{3\sum_i d_i}.
+\left(\frac{8+1}{5},\frac{6+0}{5}\right)=(1.8,1.2)\ \mathrm{mm}.
 $$
 
-![A diagonal splits a 4 by 3 mm rectangle into two equal triangles. Their centroids lie on opposite sides of the diagonal.](figures/rectangle-centroid.svg)
+We have moved the average without adding a scrap of paper. The vertex
+mean tells us where five equal beads placed at the listed points would
+balance. For the paper, **each equal patch of area gets equal weight**.
+We can add as many points as we like along that edge and the paper
+will still balance at $(2,1.5)$ mm.
 
-Each triangle contributes half the area, so the rectangle's centroid
-lies halfway between the two triangle centroids. For example, averaging
-their $x$ coordinates gives $(8/3+4/3)/2=2$ mm. Averaging their $y$
-coordinates gives $(1+2)/2=1.5$ mm.
+### Why averaging three vertices works for a triangle
 
-Reversing the walk negates both sums and leaves $C$ unchanged.
-Zero area makes the division undefined.
-The core uses the first vertex as a local origin and adds it back to the
-centroid. This reduces cancellation when a small panel is far from zero.
+Take the top right half of the rectangle. Mark the midpoint $M$ of
+side $OA$. The line segment from the opposite vertex $B$ to $M$ is
+called a **median**.
+
+![Thin strips parallel to OA have midpoints on the median BM. The three medians meet at G, twice as far from B as from M.](figures/triangle-medians.svg)
+
+1. Imagine slicing the triangle into very thin strips parallel to $OA$.
+   Each strip balances at its midpoint. The wider strips weigh more.
+2. The triangle between $B$ and each slice is a scaled copy of $BOA$,
+   with $B$ fixed. Its base midpoint therefore lies on $BM$. However
+   much the strips weigh, all their balance points lie on that same line.
+3. Repeat with strips parallel to each of the other two sides. The same
+   sheet must balance on all three medians, so its centroid is where
+   they meet.
+
+**Where along the median is that point?** Try the average of the three
+vertices. We add points here by adding their coordinates. Since
+$M=(O+A)/2$, we can rewrite the average as
+
+$$
+\frac{O+A+B}{3}
+=\frac{2M+B}{3}
+=B+\frac{2}{3}(M-B).
+$$
+
+The last expression says to start at $B$ and travel two thirds of the
+way to $M$. That puts the average on $BM$, with $BG:GM=2:1$. We could
+have paired any two vertices to form the midpoint. The same average
+therefore lies on **all three** medians, which proves it is the centroid.
+
+For $O=(0,0)$, $A=(4,0)$ and $B=(4,3)$ we get
+
+$$
+G_{OAB}=\left(\frac{0+4+4}{3},\frac{0+0+3}{3}\right)
+=\left(\frac{8}{3},1\right)\ \mathrm{mm}.
+$$
+
+Even though $O$ contributes two zeros, it still counts as one of the
+three vertices. This is why a triangle with vertices $0,u,v$ has
+centroid $(u+v)/3$.
+
+### How much does each piece count?
+
+Suppose one piece has area 10 mm² and centre at $x=2$ mm. Another has
+area 30 mm² and centre at $x=10$ mm. Imagine dividing both into 1 mm²
+patches. The second piece supplies three times as many patches, so its
+centre counts three times as much in the average.
+
+$$
+\bar x=\frac{10\cdot 2+30\cdot 10}{10+30}=8\ \mathrm{mm}.
+$$
+
+An equal vote for each piece would give 6 mm, halfway between the two
+centres. The larger piece pulls the balance point towards 10 mm.
+
+The numerator adds up **first moments of area**. For a piece of area
+$A$ with centroid $(\bar x,\bar y)$, the two moments are
+
+$$
+Q_y=A\bar x,\qquad Q_x=A\bar y.
+$$
+
+Why does $Q_y$ use $\bar x$? The subscript names the axis we measure
+from. The horizontal distance from the $y$ axis is the $x$ coordinate,
+with a sign to tell us which side. Similarly, $y$ measures distance from
+the $x$ axis. *First* means the distance occurs to the first power.
+The units are mm² times mm, or mm³, even for a flat sheet.
+
+If piece $i$ has area $A_i$ and centroid $G_i$, we can keep both
+coordinates together. Add the moments and divide by the total area.
+
+$$
+G=\frac{A_0G_0+A_1G_1+\cdots}{A_0+A_1+\cdots}
+=\frac{\sum_i A_iG_i}{\sum_i A_i}.
+$$
+
+This also works with the [signed triangles](#adding-signed-triangles)
+from the area calculation. A patch counted once positively and once
+negatively has the same coordinates both times. Its contributions
+cancel in the area **and** in both moments.
+
+### From the shoelace sum to the centroid
+
+Use the [same edge indices](#from-one-triangle-to-a-polygon) as before.
+For each edge from $P_i=(x_i,y_i)$ to $P_{i+1}$, form a triangle with
+the origin $O=(0,0)$. The last edge wraps around using $P_n=P_0$.
+
+| Quantity | Contribution from edge $i$ |
+| --- | --- |
+| Determinant | $d_i=x_i y_{i+1}-y_i x_{i+1}$ |
+| Signed area | $A_i=d_i/2$ |
+| Triangle centre | $G_i=(P_i+P_{i+1})/3$ |
+| Signed first moments | $A_iG_i=d_i(P_i+P_{i+1})/6$ |
+
+Substitute these terms into the weighted average. The factors of
+$1/2$ in the area cancel, leaving the $1/3$ from the triangle centre.
+
+$$
+G=\frac{\sum_i (d_i/2)(P_i+P_{i+1})/3}{\sum_i d_i/2}
+=\frac{\sum_i d_i(P_i+P_{i+1})}{3\sum_i d_i}.
+$$
+
+Read the same calculation one coordinate at a time to get the two
+numbers we need in Rust.
+
+$$
+\bar x=\frac{\sum_i (x_i+x_{i+1})d_i}{3\sum_i d_i},
+\qquad
+\bar y=\frac{\sum_i (y_i+y_{i+1})d_i}{3\sum_i d_i}.
+$$
+
+Keep the signs all the way through the division. Reversing the walk
+negates both the numerator and denominator, leaving each coordinate
+unchanged. An edge with $d_i=0$ contributes zero to every sum. Only
+a zero **total** signed area makes the division undefined.
+
+### Rectangle with two equal areas
+
+Draw the diagonal from $O=(0,0)$ to $B=(4,3)$. The other corners
+are $A=(4,0)$ and $D=(0,3)$. We already found the centre of $OAB$.
+Average the three vertices of $OBD$ in the same way.
+
+![The two triangles each cover 6 mm². The rectangle centre lies halfway along the dashed line between their centroids.](figures/rectangle-centroid.svg)
+
+In both examples below, areas are in mm², coordinates in mm and
+moments in mm³. The last two columns multiply each coordinate by
+the signed area in that row.
+
+| Triangle | $A_i$ | $G_i$ | $A_i\bar x_i$ | $A_i\bar y_i$ |
+| --- | ---: | --- | ---: | ---: |
+| $OAB$ | $6$ | $(8/3,1)$ | $16$ | $6$ |
+| $OBD$ | $6$ | $(4/3,2)$ | $8$ | $12$ |
+| Total | $12$ | | $24$ | $18$ |
+
+$$
+G=\left(\frac{24}{12},\frac{18}{12}\right)=(2,1.5)\ \mathrm{mm}.
+$$
+
+The two areas are equal, so the two triangle centres have equal weight.
+Adding $E$ on $OA$ splits one zero-area term into two zero-area terms.
+The sums stay exactly the same.
+
+### Finding the centre of the concave pentagon
+
+Return to the [concave pentagon](#a-concave-pentagon) with vertices
+$O=(0,0)$, $A=(4,0)$, $B=(6,2)$, $C=(6,6)$ and $D=(4,2)$.
+The first two triangles cover the notch. To remove the hatched paper,
+we must subtract its area **and** its moments.
+
+![The hatched triangle OCD has centre (10/3, 8/3). Removing it leaves the pentagon with centre G just above and to the right of D.](figures/pentagon-centroid.svg)
+
+For example, the edge $C\to D$ gives $d_3=-12$, so $A_3=-6$.
+Triangle $OCD$ has centre $((0+6+4)/3,(0+6+2)/3)=(10/3,8/3)$.
+Its horizontal contribution is $-6\cdot 10/3=-20$ and its vertical
+contribution is $-6\cdot 8/3=-16$.
+
+| Triangle | $A_i$ | $G_i$ | $A_i\bar x_i$ | $A_i\bar y_i$ |
+| --- | ---: | --- | ---: | ---: |
+| $OAB$ | $4$ | $(10/3,2/3)$ | $40/3$ | $8/3$ |
+| $OBC$ | $12$ | $(4,8/3)$ | $48$ | $32$ |
+| $OCD$ | $-6$ | $(10/3,8/3)$ | $-20$ | $-16$ |
+| Total | $10$ | | $124/3$ | $56/3$ |
+
+$$
+G=\left(\frac{124/3}{10},\frac{56/3}{10}\right)
+=\left(\frac{62}{15},\frac{28}{15}\right)
+\approx(4.133,1.867)\ \mathrm{mm}.
+$$
+
+Check the direction of the shift. Before cutting out the notch, the
+first two rows give a centre at $(23/6,13/6)\approx(3.833,2.167)$.
+The removed triangle's centre lies below and to the left of that point.
+The remaining paper balances further right and higher up the diagram,
+so $x$ increases and $y$ decreases.
+
+### Reading the centroid calculation in Rust
+
+[`Polygon::new`](../../creaselab-core/src/geometry.rs) validates the
+outline and stores the centroid. In application code, call
+`panel.centroid()` to read it. To see how the sums work, here is the
+calculation on an already validated polygon.
+
+```rust
+use creaselab_core::{Point, Polygon, Vector};
+
+fn centroid(panel: &Polygon<'_>) -> Point {
+    let vertices = panel.vertices();
+    let n = vertices.len();
+    let origin = vertices[0];
+    let mut twice_area = 0.0;
+    let mut moment = Vector { x: 0.0, y: 0.0 };
+
+    for i in 0..n {
+        let u = vertices[i] - origin;
+        let v = vertices[(i + 1) % n] - origin;
+        let weight = u.cross(v);
+        twice_area += weight;
+        moment.x += (u.x + v.x) * weight;
+        moment.y += (u.y + v.y) * weight;
+    }
+
+    origin + moment * (1.0 / twice_area / 3.0)
+}
+```
+
+The first vertex serves as a [local origin](#moving-the-origin).
+In those local coordinates, `weight` is $d_i$ and `twice_area` is
+$\sum_i d_i=2A_s$. The loop saves the divisions for the end, so
+`moment.x` holds six times the signed $Q_y$ and `moment.y` holds six
+times the signed $Q_x$. Dividing both by $3\cdot 2A_s=6A_s$ gives
+the offset from the first vertex. Adding `origin` converts it back
+to a position on the sheet.
+
+For the pentagon starting at $O$, the loop finishes with
+`twice_area = 20` and `moment = (248, 112)`. Divide both components
+by 60 to recover $(62/15,28/15)$ mm, just as in the table.
 
 ## From paper area to mass
 

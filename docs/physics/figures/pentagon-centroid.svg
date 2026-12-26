@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340">
+  <title>Subtracting a triangle and its first moments</title>
+  <desc>The first two triangles cover 16 square millimetres. Removing triangle OCD, whose centroid lies below and to the left of their combined centroid, shifts the balance point upwards and to the right.</desc>
+  <rect width="840" height="340" fill="#f7fafc"/>
+  <defs>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="#ffe1bf"/>
+      <path d="M-1 1L1 -1M0 9L9 0M8 10L10 8" stroke="#c47229" stroke-width="1.5"/>
+    </pattern>
+    <!-- Scale 38 per mm. The notch vertex D is at (4, 2). -->
+    <g id="outline">
+      <path d="M0 0H152L228 76V228L152 76Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="-13" y="-4">O</text><text x="152" y="-10">A</text>
+      <text x="243" y="81">B</text><text x="241" y="239">C</text>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d">
+    <g font-weight="bold" font-size="20">
+      <text x="210" y="29">Remove triangle OCD</text>
+      <text x="630" y="29">Balance the remaining area</text>
+    </g>
+    <g transform="translate(94 70)">
+      <use href="#outline"/>
+      <path d="M0 0L228 228L152 76Z" fill="url(#hatch)" stroke="#984508" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M0 0L228 76" stroke="#155d65" stroke-dasharray="5 4" stroke-width="2"/>
+      <text x="173" y="82">D</text>
+      <circle cx="126.667" cy="101.333" r="7" fill="#984508" stroke="white" stroke-width="2"/>
+      <path d="M124 106L82 148H-20" fill="none" stroke="#984508" stroke-width="1.8"/>
+      <text x="30" y="173" fill="#984508">(10/3, 8/3)</text>
+    </g>
+    <g transform="translate(514 70)">
+      <use href="#outline"/>
+      <text x="139" y="94">D</text>
+      <circle cx="157.067" cy="70.933" r="7" stroke="white" stroke-width="2"/>
+      <path d="M152 66L111 24H90" stroke="#17354d" stroke-width="1.8" fill="none"/>
+      <text x="78" y="30" font-weight="bold">G</text>
+      <text x="55" y="152">G ≈ (4.133, 1.867)</text>
+      <text x="55" y="178">Coordinates in mm</text>
+    </g>
+  </g>
+</svg>
