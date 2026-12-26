@@ -98,7 +98,7 @@ cancel, leaving the four outer edges on the right.
 
 The same idea works for any simple polygon. Walk around its boundary,
 wrapping the final index back to zero.
-Each spoke between the origin and a vertex appears in opposite directions
+Each line segment between the origin and a vertex appears in opposite directions
 in neighbouring triangles. These internal edges cancel, leaving exactly
 the polygon boundary. The signs subtract excess coverage even for a
 concave outline or an origin outside it. This gives the **shoelace formula**,
