@@ -17,10 +17,15 @@ affect the balance point?
 
 ## From a triangle to the shoelace formula
 
+Keep the origin $O=(0,0)$ at the front left of the A4 sheet. The $x$ axis
+points right and the $y$ axis points down the page towards the rear.
+Every point on the sheet satisfies $0 \le x \le 297$ and
+$0 \le y \le 210$ in millimetres.
+
 Take a directed edge from $u=(x_i,y_i)$ to $v=(x_{i+1},y_{i+1})$ and
 join both ends to the origin. How much area does this triangle enclose?
 
-![Triangle Ouv has base Ou and perpendicular height h. The two triangles on the right traverse their shared diagonal in opposite directions.](figures/shoelace.svg)
+![With O at the top left, u, v and w lie inside the sheet. The left diagram shows the height from v to Ou. The right shows opposite directions along Ov.](figures/shoelace.svg)
 
 On the left, take the segment from the origin $O$ to $u$ as the base.
 The dashed line shows the perpendicular height $h$ from $v$.
@@ -36,6 +41,9 @@ $$
 
 The determinant on the right also works when one endpoint is the origin.
 In our downward $y$ convention a clockwise walk on the page is positive.
+
+In the left diagram, $u=(240,80)$ and $v=(140,180)$ in millimetres.
+The signed area is $(240\cdot180-80\cdot140)/2=16000$ mm².
 
 On the right, trace $O \to u \to v \to O$, then $O \to v \to w \to O$.
 The first triangle ends with $v \to O$ and the second starts with
@@ -56,6 +64,13 @@ $$
 For example, the corners $(0,0),(4,0),(4,3),(0,3)$ give determinants
 $0,12,12,0$ and area $12$ mm². Taking absolute values inside the sum
 would break cancellation on more complicated shapes.
+
+**What if we move the origin?** Measure the same rectangle from its
+centre, keeping the axes parallel. The top left corner now has coordinates
+$(-2,-1.5)$ mm. Each edge gives a determinant of $6$, so the total
+area is still $4\cdot6/2=12$ mm². Moving the origin changes the individual
+triangle contributions, but the changes cancel around the closed boundary.
+We keep the front left corner of the sheet as our reference for fabrication.
 
 ## Where is the geometric centre?
 
