@@ -2,7 +2,7 @@
 
 **Design a paper aircraft by hand, let an AI agent try variations, then test the best ideas with a real flight.**
 
-*Design proposal · The software is still at the design stage. You can try the paper experiment below today.*
+*Phase 1.1 · The native CLI calculates paper area, mass and balance. The editor and flight models remain planned.*
 
 ## Would you cut the corners or fold them?
 
@@ -21,7 +21,32 @@ The two triangles together have the area of one square. With 35 mm sides, the ma
 
 </details>
 
-## A design session
+## Run the experiment
+
+Install [rustup](https://rustup.rs/) and run these commands from the repository root.
+The toolchain file selects Rust 1.101.0, rustfmt, Clippy and the WebAssembly target.
+
+~~~sh
+cargo build --workspace --release
+cargo run --release -p creaselab-cli
+~~~
+
+The CLI takes no arguments. It compares an intact landscape A4 sheet with the cut and folded versions. Measure the centre of mass from the front left, with x increasing to the right and y towards the rear. Both modified sheets cover 57,470 mm². The folded sheet balances about 5.13 mm further back than the cut sheet.
+
+[Work through the geometry and mass calculations](docs/physics/01-geometry-and-mass.md)
+
+The platform-independent library uses the Rust standard library and double precision. It checks simple polygons without holes and models only the two flat folds in this experiment. The edge checks use floating-point arithmetic and can lose precision for nearly collinear vertices or extreme coordinates.
+
+To check the workspace and compile the library for WebAssembly, run
+
+~~~sh
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo build -p creaselab-core --target wasm32-unknown-unknown
+~~~
+
+## A future design session
 
 Drag a wingtip in the browser, pick a colour and lock the features you want to keep. Give an agent a brief like this one.
 
