@@ -53,3 +53,6 @@ fn finite(value: f64) -> Result<f64, Error> {
         Err(Error::NonFinite)
     }
 }
+
+mod experiment;
+pub use experiment::{Configuration, a4_experiment};
