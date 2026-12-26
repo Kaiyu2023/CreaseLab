@@ -100,13 +100,63 @@ The same idea works for any simple polygon. Walk around its boundary,
 wrapping the final index back to zero.
 Each line segment between the origin and a vertex appears in opposite directions
 in neighbouring triangles. These internal edges cancel, leaving exactly
-the polygon boundary. The signs subtract excess coverage even for a
-concave outline or an origin outside it. This gives the **shoelace formula**,
+the polygon boundary. Opposite signs cancel any area counted outside
+the polygon, even when the outline is concave or the origin lies
+outside it. This gives the **shoelace formula**,
 named for the diagonal products between successive rows of coordinates.
 
 $$
 A_s=\frac{1}{2}\sum_i d_i,\qquad A=|A_s|.
 $$
+
+#### A concave pentagon
+
+Trace $O \to A \to B \to C \to D \to O$ on the left. The outline bends
+inwards at $D$. In millimetres the vertices are $O=(0,0)$, $A=(4,0)$,
+$B=(6,2)$, $C=(6,6)$ and $D=(4,2)$.
+
+![The pentagon bends inwards at D. Triangles OAB and OBC cover 16 mm². The hatched triangle OCD removes 6 mm² outside the outline, leaving 10 mm².](figures/concave-pentagon.svg)
+
+Each directed edge gives one triangle. Put $O$ first, then write the
+edge's endpoints **in the order you visit them**. The first and last
+edges touch $O$ and contribute zero. Three terms remain.
+
+| Edge | Triangle | Signed area in mm² |
+| --- | --- | ---: |
+| $A \to B$ | $OAB$ | $(4 \cdot 2 - 0 \cdot 6)/2 = +4$ |
+| $B \to C$ | $OBC$ | $(6 \cdot 6 - 2 \cdot 6)/2 = +12$ |
+| $C \to D$ | $OCD$ | $(6 \cdot 2 - 6 \cdot 4)/2 = -6$ |
+
+The middle panel shows why we need the minus sign. The first two
+triangles cover $16$ mm², including the notch. The last triangle
+subtracts exactly the hatched part, leaving $10$ mm².
+
+**Why does the order in $OCD$ matter?** $OCD$ and $ODC$ describe
+the same triangle, but they trace it in opposite directions.
+Follow the arrows along the diagonal $OC$ in the middle and right panels.
+Triangle $OBC$ ends with $C \to O$. Triangle $OCD$ starts with
+$O \to C$, so the diagonal cancels. If we change just $OCD$ to $ODC$,
+both triangles end with $C \to O$. We count the diagonal twice and
+add the extra $6$ mm² instead of subtracting it.
+
+**What if we reverse the entire walk?** Now we visit
+$O \to D \to C \to B \to A \to O$. The edge $D \to C$ makes $ODC$
+the correct choice. Its final step $C \to O$ cancels the first step
+$O \to C$ of the next triangle, $OCB$.
+
+| Walk | Non-zero triangles in order | Signed sum in mm² |
+| --- | --- | ---: |
+| Original | $OAB$, $OBC$, $OCD$ | $4 + 12 - 6 = 10$ |
+| Only $OCD$ reversed (invalid) | $OAB$, $OBC$, $ODC$ | $4 + 12 + 6 = 22$ |
+| Whole boundary reversed | $ODC$, $OCB$, $OBA$ | $6 - 12 - 4 = -10$ |
+
+Swapping the two endpoints of an edge swaps the two products in its
+[determinant](vector-basics.md#the-determinant), changing its sign.
+Reversing every edge therefore negates the entire sum. Take the absolute
+value **once, at the end**. Both valid walks give the same area of
+$10$ mm².
+
+#### Moving the origin
 
 For example, the corners $(0,0),(4,0),(4,3),(0,3)$ give determinants
 $0,12,12,0$ and area $12$ mm². The first and last edges touch the
@@ -115,7 +165,7 @@ triangles each cover $6$ mm². A zero contribution from one edge does
 not make the whole polygon degenerate. Keep the signs until the end
 so overlapping contributions can cancel on more complicated shapes.
 
-**What if we move the origin?** Measure the same rectangle from its
+Now measure the same rectangle from its
 centre, keeping the axes parallel. The top left corner now has coordinates
 $(-2,-1.5)$ mm. Each edge gives a determinant of $6$, so the total
 area is still $4\cdot6/2=12$ mm². Moving the origin changes the individual
