@@ -22,8 +22,10 @@ points right and the $y$ axis points down the page towards the rear.
 Every point on the sheet satisfies $0 \le x \le 297$ and
 $0 \le y \le 210$ in millimetres.
 
-Take a directed edge from $u=(x_i,y_i)$ to $v=(x_{i+1},y_{i+1})$ and
-join both ends to the origin. How much area does this triangle enclose?
+Draw two arrows from the origin to the ends of a directed edge. Call
+them $u=(u_x,u_y)$ and $v=(v_x,v_y)$. Here $u_x$ means the horizontal
+component of $u$ and $u_y$ its vertical component. How much area does
+the triangle enclose?
 
 ![The triangle on A4 paper has base Ou. The dashed height h from v meets the base at a right angle.](figures/triangle-height.svg)
 
@@ -40,7 +42,7 @@ swap the coordinates and negate the new first one. Divide by its length
 to get an arrow of length one, called the unit normal.
 
 $$
-u^\perp=(-y_i,x_i),\qquad
+u^\perp=(-u_y,u_x),\qquad
 \hat n=\frac{u^\perp}{\lVert u\rVert}.
 $$
 
@@ -52,22 +54,23 @@ and add them to get
 
 $$
 h=v\cdot\hat n
-=\frac{-y_i x_{i+1}+x_i y_{i+1}}{\lVert u\rVert}.
+=\frac{-u_y v_x+u_x v_y}{\lVert u\rVert}.
 $$
 
 **Halve the base times the height.** The base length cancels the
-denominator, leaving just two products and a subtraction.
+denominator. Write $d$ for the difference of the two products and
+$A_s$ for the signed area.
 
 $$
-A_i=\frac12\lVert u\rVert h
+A_s=\frac12\lVert u\rVert h
 =\frac12 u^\perp\cdot v
-=\frac{d_i}{2},\qquad d_i=x_i y_{i+1}-x_{i+1}y_i.
+=\frac{d}{2},\qquad d=u_x v_y-u_y v_x.
 $$
 
-The [determinant](vector-basics.md#the-determinant) $d_i$ is the
+The [determinant](vector-basics.md#the-determinant) $d$ is the
 [2D cross product](vector-basics.md#cross-products-in-2d-and-3d).
 Give both arrows a third coordinate of zero and their 3D cross product
-is the vector $(0,0,d_i)$. The 2D calculation keeps just its signed
+is the vector $(0,0,d)$. The 2D calculation keeps just its signed
 $z$ component.
 With $y$ pointing down, a clockwise turn gives a positive sign.
 
@@ -83,7 +86,7 @@ For $u=(240,80)$ and $v=(140,180)$ in millimetres, the
 is about $126.49$ mm. Using the coordinates directly avoids rounding it.
 
 $$
-A_i=\frac{240\cdot180-80\cdot140}{2}=16000\ \mathrm{mm}^2.
+A_s=\frac{240\cdot180-80\cdot140}{2}=16000\ \mathrm{mm}^2.
 $$
 
 ### Adding signed triangles
@@ -96,18 +99,97 @@ The first path ends with
 $v \to O$ and the second begins with $O \to v$. These two steps
 cancel, leaving the four outer edges on the right.
 
-The same idea works for any simple polygon. Walk around its boundary,
-wrapping the final index back to zero.
-Each line segment between the origin and a vertex appears in opposite directions
-in neighbouring triangles. These internal edges cancel, leaving exactly
-the polygon boundary. Opposite signs cancel any area counted outside
-the polygon, even when the outline is concave or the origin lies
-outside it. This gives the **shoelace formula**,
-named for the diagonal products between successive rows of coordinates.
+The same idea works for any simple polygon. Neighbouring triangles
+traverse each line segment between the origin and a vertex in opposite
+directions. These steps cancel, leaving the polygon boundary. Opposite
+signs cancel any area counted outside the polygon, even when the outline
+is concave or the origin lies outside it.
+
+#### From one triangle to a polygon
+
+**Number the vertices.** Walk around the boundary and store its $n$
+vertices in order, starting at index zero. Write $P_i=(x_i,y_i)$ for
+the vertex at index $i$. The subscript works like an array index.
+For example, $x_2$ means the $x$ coordinate of the third vertex.
+
+| Notation | Rust | Meaning |
+| --- | --- | --- |
+| $n$ | `vertices.len()` | Number of vertices |
+| $P_i$ | `vertices[i]` | Start of edge $i$ |
+| $x_i$, $y_i$ | `vertices[i].x`, `vertices[i].y` | Coordinates of that point |
+| $P_{i+1}$ | `vertices[(i + 1) % n]` | End of edge $i$ |
+
+The last edge runs from $P_{n-1}$ back to $P_0$. We write $P_n=P_0$
+to close the loop. With five vertices, the last index is 4 and
+`(4 + 1) % 5` gives 0. The diagram repeats the first row to show this
+last step. The Rust slice stores each vertex only once.
+
+**Calculate one number per edge.** Use the arrows from the origin to
+$P_i$ and $P_{i+1}$ as $u$ and $v$ in the triangle formula above.
+Call their [determinant](vector-basics.md#the-determinant) $d_i$.
+The letter $d$ stands for determinant and $i$ tells us which edge we used.
 
 $$
-A_s=\frac{1}{2}\sum_i d_i,\qquad A=|A_s|.
+d_i=x_i y_{i+1}-y_i x_{i+1},\qquad A_i=\frac{d_i}{2}.
 $$
+
+So $d_i$ is **twice the signed area** of triangle $O P_i P_{i+1}$.
+Here are the coordinates in millimetres of the pentagon we will trace
+below. The crossing diagonals between rows look like the laces of a shoe,
+giving the **shoelace formula** its name.
+
+![The x and y columns cross between each pair of rows. The five edges OA, AB, BC, CD and DO give determinants 0, 8, 24, −12 and 0.](figures/shoelace-products.svg)
+
+Try the edge from $P_3=C=(6,6)$ to $P_4=D=(4,2)$. Follow the solid
+arrow from the x coordinate of C to the y coordinate of D, then subtract
+the product along the dashed arrow. This gives $d_3=6\cdot2-6\cdot4=-12$
+mm². The triangle contributes $-6$ mm².
+
+**Add the contributions.** Read $\sum$ as ‘add these terms’. Start at
+the index below the symbol and stop after the index above it. In this
+example $n=5$, so the five passes through the loop give
+
+$$
+\sum_{i=0}^{4} d_i=d_0+d_1+d_2+d_3+d_4=0+8+24-12+0=20.
+$$
+
+Halve the sum to get the signed area $A_s$. Take its absolute value
+once to get the area $A$. Here the result is $10$ mm². For any simple
+polygon the same steps give
+
+$$
+A_s=\frac{1}{2}\sum_{i=0}^{n-1} d_i,\qquad
+A=|A_s|=\frac{1}{2}\left|\sum_{i=0}^{n-1}
+(x_i y_{i+1}-y_i x_{i+1})\right|.
+$$
+
+**Read the formula as Rust.** This example assumes a valid simple polygon.
+The range `0..n` includes indices 0 through `n - 1`. Each `+=` adds one
+term of the sum, including its sign.
+
+```rust
+use creaselab_core::Point;
+
+fn area_mm2(vertices: &[Point]) -> f64 {
+    let n = vertices.len();
+    let mut twice_area = 0.0;
+
+    for i in 0..n {
+        let current = vertices[i];
+        let next = vertices[(i + 1) % n];
+        let d_i = current.x * next.y - current.y * next.x;
+        twice_area += d_i;
+    }
+
+    twice_area.abs() / 2.0
+}
+```
+
+The [core implementation](../../creaselab-core/src/geometry.rs) also
+validates the polygon and calculates its centroid. It uses the first
+vertex as a local origin and calls the same determinant `weight`.
+[Moving the origin](#moving-the-origin) can change the individual terms
+while preserving their sum.
 
 #### A concave pentagon
 

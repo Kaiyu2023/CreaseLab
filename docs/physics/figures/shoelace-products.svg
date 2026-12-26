@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430">
+  <title>Crossing the coordinate columns of a pentagon</title>
+  <desc>Read O, A, B, C, D, then O again. For each edge, multiply down the solid diagonal and subtract the product down the dashed diagonal. The five determinants are 0, 8, 24, −12 and 0. Their sum is 20 square millimetres.</desc>
+  <rect width="840" height="430" fill="#f7fafc"/>
+  <defs>
+    <!-- One crossing connects two successive rows, 56 pixels apart. -->
+    <g id="crossing">
+      <path d="M16 8L96 48" stroke="#10675f" stroke-width="3"/>
+      <path d="M99 49.5L85 49L90 39Z" fill="#10675f"/>
+      <path d="M96 8L16 48" stroke="#f7fafc" stroke-width="7"/>
+      <path d="M96 8L16 48" stroke="#a64206" stroke-width="3" stroke-dasharray="7 4"/>
+      <path d="M13 49.5L22 39L27 49Z" fill="#a64206"/>
+    </g>
+    <g id="rule" stroke="#cbd9e1">
+      <path d="M372 0H815"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="19" text-anchor="middle" fill="#17354d">
+    <path d="M352 15V365" stroke="#cbd9e1"/>
+    <g font-weight="bold" font-size="18">
+      <text x="52" y="32">Index</text>
+      <text x="132" y="32">Point</text>
+      <text x="205" y="32">x</text>
+      <text x="317" y="32">y</text>
+      <text x="421" y="32">Edge</text>
+      <text x="534" y="32" fill="#10675f">Solid</text>
+      <text x="656" y="32" fill="#a64206">Dashed</text>
+      <text x="779" y="32">Result</text>
+    </g>
+    <g transform="translate(205 66)">
+      <use href="#crossing"/>
+      <use href="#crossing" y="56"/>
+      <use href="#crossing" y="112"/>
+      <use href="#crossing" y="168"/>
+      <use href="#crossing" y="224"/>
+    </g>
+    <g fill="#506779">
+      <text x="52" y="73">0</text>
+      <text x="52" y="129">1</text>
+      <text x="52" y="185">2</text>
+      <text x="52" y="241">3</text>
+      <text x="52" y="297">4</text>
+      <text x="52" y="353">0 again</text>
+    </g>
+    <g font-weight="bold">
+      <text x="132" y="73">O</text><text x="205" y="73">0</text><text x="317" y="73">0</text>
+      <text x="132" y="129">A</text><text x="205" y="129">4</text><text x="317" y="129">0</text>
+      <text x="132" y="185">B</text><text x="205" y="185">6</text><text x="317" y="185">2</text>
+      <text x="132" y="241">C</text><text x="205" y="241">6</text><text x="317" y="241">6</text>
+      <text x="132" y="297">D</text><text x="205" y="297">4</text><text x="317" y="297">2</text>
+      <text x="132" y="353">O</text><text x="205" y="353">0</text><text x="317" y="353">0</text>
+    </g>
+    <use href="#rule" y="66"/><use href="#rule" y="122"/><use href="#rule" y="178"/>
+    <use href="#rule" y="234"/><use href="#rule" y="290"/><use href="#rule" y="346"/>
+    <g>
+      <text x="421" y="101">O → A</text>
+      <text x="421" y="157">A → B</text>
+      <text x="421" y="213">B → C</text>
+      <text x="421" y="269">C → D</text>
+      <text x="421" y="325">D → O</text>
+    </g>
+    <g fill="#10675f">
+      <text x="534" y="101">0 × 0</text>
+      <text x="534" y="157">4 × 2</text>
+      <text x="534" y="213">6 × 6</text>
+      <text x="534" y="269">6 × 2</text>
+      <text x="534" y="325">4 × 0</text>
+    </g>
+    <g fill="#a64206">
+      <text x="656" y="101">− (0 × 4)</text>
+      <text x="656" y="157">− (0 × 6)</text>
+      <text x="656" y="213">− (2 × 6)</text>
+      <text x="656" y="269">− (6 × 4)</text>
+      <text x="656" y="325">− (2 × 0)</text>
+    </g>
+    <g font-weight="bold">
+      <text x="779" y="101">= 0</text>
+      <text x="779" y="157">= 8</text>
+      <text x="779" y="213">= 24</text>
+      <text x="779" y="269">= −12</text>
+      <text x="779" y="325">= 0</text>
+    </g>
+    <rect x="20" y="375" width="800" height="42" rx="6" fill="#d6efed"/>
+    <text x="420" y="403" font-weight="bold">Twice the signed area = 0 + 8 + 24 − 12 + 0 = 20 mm²</text>
+  </g>
+</svg>
