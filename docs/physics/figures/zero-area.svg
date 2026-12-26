@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270">
+  <title>Two ways a triangle can have zero area</title>
+  <desc>All arrows start at P. In case one, v has zero length. In case two, v points along u or directly against it. All three examples fit on a straight line.</desc>
+  <rect width="800" height="270" fill="#f7fafc"/>
+  <defs>
+    <!-- One arrow u = (3, 1) spans 90 pixels right and 30 down. -->
+    <g id="u" fill="#155d65">
+      <path d="M0 0L83 27.67" stroke="#155d65" stroke-width="4"/>
+      <path d="M90 30L74 32L79 19Z"/>
+      <text x="94" y="15" font-style="italic" font-size="21" font-weight="bold">u</text>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d">
+    <g font-size="20" font-weight="bold">
+      <text x="136" y="35">1 · Zero length</text>
+      <text x="533" y="35">2 · Two non-zero vectors on one line</text>
+    </g>
+    <path d="M29 53H242M294 53H770M268 19V250" stroke="#b4c6d0" stroke-width="1.5"/>
+    <g transform="translate(91 118)">
+      <use href="#u"/>
+      <circle r="10" stroke="#a64206" stroke-width="3" fill="none"/>
+      <circle r="4"/>
+      <text x="-14" y="-17" font-style="italic">P</text>
+      <text x="45" y="87">v = (0, 0)</text>
+      <text x="45" y="118">Two points coincide</text>
+    </g>
+    <g transform="translate(309 103)">
+      <path d="M0 0L172 57.33" stroke="#a64206" stroke-width="4"/>
+      <path d="M180 60L164 62L169 49Z" fill="#a64206"/>
+      <use href="#u"/>
+      <circle r="4"/>
+      <text x="-6" y="-14" font-style="italic">P</text>
+      <text x="183" y="45" font-style="italic" font-size="21" font-weight="bold" fill="#a64206">v</text>
+      <text x="90" y="102">v = 2u</text>
+      <text x="90" y="133">Same direction</text>
+    </g>
+    <g transform="translate(663 133)">
+      <path d="M0 0L-83 -27.67" stroke="#a64206" stroke-width="4"/>
+      <path d="M-90 -30L-74 -32L-79 -19Z" fill="#a64206"/>
+      <use href="#u"/>
+      <circle r="4"/>
+      <text x="-2" y="-14" font-style="italic">P</text>
+      <text x="-90" y="-43" font-style="italic" font-size="21" font-weight="bold" fill="#a64206">v</text>
+      <text y="72">v = −u</text>
+      <text y="103">Opposite directions</text>
+    </g>
+  </g>
+</svg>

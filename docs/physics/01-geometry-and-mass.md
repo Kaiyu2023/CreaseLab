@@ -64,13 +64,19 @@ A_i=\frac12\lVert u\rVert h
 =\frac{d_i}{2},\qquad d_i=x_i y_{i+1}-x_{i+1}y_i.
 $$
 
-This determinant $d_i$ is the [2D cross product](vector-basics.md#cross-products-in-2d-and-3d).
+The [determinant](vector-basics.md#the-determinant) $d_i$ is the
+[2D cross product](vector-basics.md#cross-products-in-2d-and-3d).
 Give both arrows a third coordinate of zero and their 3D cross product
 is the vector $(0,0,d_i)$. The 2D calculation keeps just its signed
 $z$ component.
 With $y$ pointing down, a clockwise turn gives a positive sign.
-If either endpoint is $O$, the determinant gives zero directly, with
-no need to divide by a zero length.
+
+The determinant gives zero in [two cases](vector-basics.md#when-the-area-is-zero).
+Either at least one vector has zero length, or both vectors are non-zero
+and parallel or antiparallel. In both cases, the triangle is degenerate
+and has zero area. The determinant handles both cases directly, without
+normalisation or division by zero. We call such a pair of vectors
+[linearly dependent](vector-basics.md#linear-dependence).
 
 For $u=(240,80)$ and $v=(140,180)$ in millimetres, the
 [perpendicular height](vector-basics.md#measuring-the-height-of-a-triangle)
@@ -99,8 +105,11 @@ A_s=\frac{1}{2}\sum_i d_i,\qquad A=|A_s|.
 $$
 
 For example, the corners $(0,0),(4,0),(4,3),(0,3)$ give determinants
-$0,12,12,0$ and area $12$ mm². Taking absolute values inside the sum
-would break cancellation on more complicated shapes.
+$0,12,12,0$ and area $12$ mm². The first and last edges touch the
+origin, so each contributes a triangle of zero area. The other two
+triangles each cover $6$ mm². A zero contribution from one edge does
+not make the whole polygon degenerate. Keep the signs until the end
+so overlapping contributions can cancel on more complicated shapes.
 
 **What if we move the origin?** Measure the same rectangle from its
 centre, keeping the axes parallel. The top left corner now has coordinates

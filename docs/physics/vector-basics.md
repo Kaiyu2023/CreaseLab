@@ -3,11 +3,13 @@
 [Back to the shoelace formula](01-geometry-and-mass.md#from-a-triangle-to-the-shoelace-formula)
 
 If you can count squares on graph paper, you can start here. We will use
-three questions to work out the area of a triangle with a sloping base.
+five questions to work out the area of a triangle with a sloping base.
 
 1. [How do I find a perpendicular direction?](#perpendicular-vectors)
 2. [How far does an arrow go in that direction?](#dot-products-and-projections)
 3. [Why does the code return one number for a cross product?](#cross-products-in-2d-and-3d)
+4. [What does det mean?](#the-determinant)
+5. [When does the triangle have zero area?](#when-the-area-is-zero)
 
 ## Perpendicular vectors
 
@@ -134,7 +136,7 @@ $$
 $$
 
 Only the last component can be non-zero. In 2D we keep that signed number.
-It is the determinant of the two vectors. This is the quantity returned by
+It is the [determinant](#the-determinant) of the two vectors. This is the quantity returned by
 [Vector::cross](../../creaselab-core/src/geometry.rs) in CreaseLab.
 
 ![The same parallelogram with opposite vector order. A circled cross points into the page and a circled dot points out.](figures/cross-product.svg)
@@ -164,6 +166,32 @@ therefore gives **base times signed height** in one step. Halve it for
 a triangle. When adding triangles around a polygon, keep the signs until
 the end so that overlapping contributions can cancel.
 
+## The determinant
+
+The abbreviation **det** stands for **determinant**. Write the two
+components of $u$ in the first row of a table and those of $v$ in the
+second row. The table is a 2 × 2 **matrix**. Its determinant is
+a single number.
+
+![Multiply 3 by 2 and subtract 1 times 1. The resulting 5 is the area of a parallelogram made of two triangles of area 2.5 each.](figures/determinant.svg)
+
+Read the highlighted diagonals of the same matrix. Multiply from top
+left to bottom right, then subtract the product from top right to
+bottom left. For $u=(3,1)$ and $v=(1,2)$ we get $3\times2-1\times1=5$.
+In symbols, we write
+
+$$
+\mathrm{det}(u,v)=u_xv_y-u_yv_x=u^\perp\cdot v.
+$$
+
+This is the 2D cross product we just calculated. The sign records the
+order of the arrows. The magnitude gives the area of the parallelogram.
+The dashed line cuts it in half, so the area of **one triangle** is
+
+$$
+A=\frac{1}{2}\left|\mathrm{det}(u,v)\right|.
+$$
+
 **Try it.** Keep $u=(3,1)$ and move $v$ to $(6,2)$. Can you predict the
 area before doing the arithmetic?
 
@@ -175,5 +203,51 @@ is zero. Both the determinant $3(2)-1(6)$ and the dot product
 $(-1,3)\cdot(6,2)$ give zero.
 
 </details>
+
+## When the area is zero
+
+Put both tails at the same point $P$ inside the sheet. The three corners
+of the triangle are $P$ and the two arrow tips. Imagine stretching a
+rubber band around those corners. When can it collapse to a straight
+line or a point?
+
+![One zero arrow ends at P. Two non-zero arrows may point the same way or in opposite directions along a shared line. All three sketches enclose zero area.](figures/zero-area.svg)
+
+**1. At least one arrow has zero length.** Its tip coincides with $P$.
+If both arrows are zero, all three corners coincide. With $u=(3,1)$
+and $v=(0,0)$, the determinant is $3(0)-1(0)=0$. A zero vector has no
+direction, so there is no angle to measure.
+
+**2. Both arrows are non-zero and lie on the same line.** They can be
+parallel (same direction, $0^\circ$) or antiparallel (opposite directions,
+$180^\circ$). In both sketches the perpendicular height is zero.
+The middle sketch shows $v=2u$. The last shows $v=-u=(-3,-1)$, giving
+$3(-1)-1(-3)=0$. The minus signs describe a step left and up from $P$.
+
+### Linear dependence
+
+These two cases have a common feature. One arrow can be made by
+multiplying the other by a number. In the sketches, that number is
+$0$, $2$ or $-1$. Multiplying by a number can stretch, reverse or
+shrink an arrow to zero, but it can never give it a sideways component.
+
+Such a pair is **linearly dependent**. More formally, we can find numbers
+$a$ and $b$, at least one of them non-zero, such that
+
+$$
+a u+b v=(0,0).
+$$
+
+For example, if $v=2u$, take $a=2$ and $b=-1$. The two contributions
+cancel. If $u$ is zero, take $a=1$ and $b=0$.
+
+**Why does the determinant detect this?** If $v=k u$, substituting its
+components gives $u_x(k u_y)-u_y(k u_x)=0$. The reverse also holds.
+For a non-zero base $u$, a zero determinant means base times height is
+zero, so the tip of $v$ lies on the line through $u$. If the base itself
+is zero, we are already in the first case.
+
+For two vectors in the plane, a zero determinant, linear dependence and
+a triangle of zero area are three ways to describe the same situation.
 
 [Continue with the shoelace formula](01-geometry-and-mass.md#from-a-triangle-to-the-shoelace-formula)
