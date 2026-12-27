@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="285" viewBox="0 0 410 285">
+  <title>Height above a sloping base</title>
+  <desc>The base runs from the front left corner O to u. The dashed line from v meets the base at a right angle.</desc>
+  <rect width="410" height="285" fill="#f7fafc"/>
+  <defs>
+    <path id="arrow" d="M8 0L-6 -6V6Z"/>
+    <!-- Local coordinates in millimetres, measured from the front left. -->
+    <g id="sheet">
+      <rect width="297" height="210" fill="white" stroke="#a2b5c3" stroke-width="1.5"/>
+      <path d="M314 0H0V227" fill="none" stroke="#17354d" stroke-width="2"/>
+      <use href="#arrow" transform="translate(314 0)"/>
+      <use href="#arrow" transform="translate(0 227) rotate(90)"/>
+      <g font-style="italic" font-size="20">
+        <text x="-15" y="-6">O</text>
+        <text x="335" y="6">x</text>
+        <text x="-17" y="229">y</text>
+      </g>
+    </g>
+    <g id="triangle">
+      <g stroke="#155d65" stroke-width="2.5" stroke-linejoin="round" fill="#155d65">
+        <path d="M0 0L240 80L140 180Z" fill="#d6efed"/>
+        <use href="#arrow" transform="translate(190 130) rotate(135)" stroke="none"/>
+        <circle cx="0" cy="0" r="3"/>
+        <circle cx="240" cy="80" r="3"/>
+        <circle cx="140" cy="180" r="3"/>
+      </g>
+      <g font-style="italic" font-size="21" font-weight="bold">
+        <text x="257" y="85">u</text>
+        <text x="151" y="201">v</text>
+      </g>
+    </g>
+  </defs>
+  <g fill="#17354d" font-family="Arial, sans-serif" text-anchor="middle" font-size="18">
+    <g transform="translate(46 32)">
+      <use href="#sheet"/>
+      <use href="#triangle"/>
+      <text transform="translate(124 29) rotate(18.435)">Base</text>
+      <!-- The foot (180, 60) lies on Ou. The height vector is (-40, 120). -->
+      <g stroke="#984508" fill="none" stroke-width="2.5">
+        <path d="M180 60L140 180" stroke-dasharray="6 4"/>
+        <path d="M168 56L164 68L176 72" stroke-width="2"/>
+      </g>
+      <text x="143" y="119" font-style="italic" font-weight="bold" fill="#984508">h</text>
+    </g>
+  </g>
+</svg>

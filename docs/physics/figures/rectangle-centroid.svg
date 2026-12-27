@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="296" viewBox="0 0 800 296">
+  <title>Area and centroid of a 4 mm by 3 mm rectangle</title>
+  <desc>The diagonal from the top left to the bottom right divides the rectangle into equal triangles. Their centroids lie on opposite sides of the diagonal and their midpoint is the rectangle centre.</desc>
+  <rect width="800" height="296" fill="#f7fafc"/>
+  <g fill="#17354d" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <g font-weight="bold" font-size="20">
+      <text x="200" y="31">Add the areas</text>
+      <text x="600" y="31">Average the centres</text>
+    </g>
+    <g stroke="#155d65" stroke-width="2" stroke-linejoin="round">
+      <path fill="#d6efed" d="M80 70H320V250ZM480 70H720V250Z"/>
+      <path fill="#ffe2be" d="M80 70V250H320ZM480 70V250H720Z"/>
+    </g>
+    <text x="60" y="61">(0, 0)</text>
+    <text x="340" y="61">(4, 0)</text>
+    <text x="60" y="276">(0, 3)</text>
+    <text x="340" y="276">(4, 3)</text>
+    <text x="240" y="136">6 mm²</text>
+    <text x="160" y="204">6 mm²</text>
+    <!-- Triangle centroids at (8/3, 1) and (4/3, 2), scaled by 60. -->
+    <path d="M560 190L640 130" stroke="#17354d" stroke-width="2" stroke-dasharray="5 4"/>
+    <g stroke="white" stroke-width="2">
+      <circle cx="640" cy="130" r="7" fill="#155d65"/>
+      <circle cx="560" cy="190" r="7" fill="#984508"/>
+      <circle cx="600" cy="160" r="7"/>
+    </g>
+    <text x="658" y="111">(8/3, 1)</text>
+    <text x="543" y="221">(4/3, 2)</text>
+    <text x="654" y="171" font-weight="bold">(2, 1.5)</text>
+    <text x="600" y="279">Coordinates in mm</text>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+[package]
+name = "creaselab-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+creaselab-core = { path = "../creaselab-core" }

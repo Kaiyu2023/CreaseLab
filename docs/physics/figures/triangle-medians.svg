@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="362" viewBox="0 0 880 362">
+  <title>Finding the centroid of a triangle</title>
+  <desc>The midpoints of strips parallel to OA lie on the median BM. All three medians intersect at G, two thirds of the way from B to M.</desc>
+  <rect width="880" height="362" fill="#f7fafc"/>
+  <defs>
+    <g id="triangle">
+      <path d="M0 0H288V216Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5"/>
+      <g font-size="18">
+        <text x="-5" y="-13">O (0, 0)</text>
+        <text x="290" y="-13">A (4, 0)</text>
+        <text x="296" y="241">B (4, 3)</text>
+        <text x="144" y="-13">M</text>
+      </g>
+      <circle cx="144" r="4"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#17354d" font-size="20" font-weight="bold">
+    <text x="220" y="30">Balance each strip</text>
+    <text x="660" y="30">Find where the medians meet</text>
+    <g transform="translate(76 85)">
+      <use href="#triangle"/>
+      <path d="M36 27H288M72 54H288M108 81H288M144 108H288M180 135H288M216 162H288M252 189H288" stroke="#63aaa7" stroke-width="6"/>
+      <path d="M144 0L288 216" stroke="#a64206" stroke-width="2.5"/>
+      <g fill="#a64206">
+        <circle cx="162" cy="27" r="4.5"/>
+        <circle cx="180" cy="54" r="4.5"/>
+        <circle cx="198" cy="81" r="4.5"/>
+        <circle cx="216" cy="108" r="4.5"/>
+        <circle cx="234" cy="135" r="4.5"/>
+        <circle cx="252" cy="162" r="4.5"/>
+        <circle cx="270" cy="189" r="4.5"/>
+      </g>
+      <text x="82" y="177" font-size="18">Midpoints lie on BM</text>
+    </g>
+    <g transform="translate(516 85)">
+      <use href="#triangle"/>
+      <path d="M0 0L288 108M288 0L144 108" stroke="#155d65" stroke-width="2.5" fill="none"/>
+      <circle cx="288" cy="108" r="4"/>
+      <circle cx="144" cy="108" r="4"/>
+      <path d="M144 0L288 216" stroke="#a64206" stroke-width="3"/>
+      <circle cx="192" cy="72" fill="#a64206" stroke="white" stroke-width="2" r="7"/>
+      <text x="199" y="49" fill="#a64206">G</text>
+      <text x="88" y="177">BG : GM = 2 : 1</text>
+    </g>
+  </g>
+</svg>

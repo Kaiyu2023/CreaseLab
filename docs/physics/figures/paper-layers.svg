@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="260" viewBox="0 0 800 260">
+  <title>Original, cut and folded A4 sheets at the same scale</title>
+  <desc>The rear corners are missing from the cut sheet. The folded sheet has the same outline with two hatched regions with two layers.</desc>
+  <defs>
+    <pattern id="layers" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ffc98b"/>
+      <path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" stroke="#984508" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="260" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="19" text-anchor="middle" fill="#17354d">
+    <g font-weight="bold">
+      <text x="152" y="30">A · Original</text>
+      <text x="400" y="30">B · Cut</text>
+      <text x="648" y="30">C · Folded</text>
+    </g>
+    <!-- Each sheet is drawn in millimetres at 0.7 pixels per mm. -->
+    <g transform="translate(48 63) scale(.7)" fill="#d6efed" stroke="#155d65" stroke-width="3" stroke-linejoin="round">
+      <rect width="297" height="210"/>
+      <path d="M0 140L70 210M227 210L297 140" stroke-dasharray="8 6"/>
+    </g>
+    <g transform="translate(296 63) scale(.7)" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 140V210H70M227 210H297V140" fill="none" stroke="#8699a9" stroke-dasharray="7 6"/>
+      <path d="M0 0H297V140L227 210H70L0 140Z" fill="#d6efed" stroke="#155d65"/>
+    </g>
+    <g transform="translate(544 63) scale(.7)" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0H297V140L227 210H70L0 140Z" fill="#d6efed" stroke="#155d65"/>
+      <path d="M0 140H70V210ZM297 140H227V210Z" fill="url(#layers)" stroke="#984508"/>
+    </g>
+    <path d="M48 52H121M36 63V136" fill="none" stroke="#17354d" stroke-width="2"/>
+    <path d="M126 52L116 47V57ZM36 141L31 131H41Z"/>
+    <circle cx="48" cy="63" r="4"/>
+    <text x="138" y="57" font-style="italic">x</text>
+    <text x="34" y="158" font-style="italic">y</text>
+    <text x="152" y="242">Mark both corners</text>
+    <text x="400" y="242">Remove both corners</text>
+    <text x="648" y="242">Two layers at each fold</text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <title>From a two by two matrix to the area of a triangle</title>
+  <desc>The rows are (3, 1) and (1, 2). Subtract the rising diagonal product 1 from the falling diagonal product 6. The parallelogram covers 5 square units and its shaded half covers 2.5.</desc>
+  <rect width="800" height="300" fill="#f7fafc"/>
+  <defs>
+    <g id="matrix" font-size="23">
+      <path d="M-47 -48H-60V48H-47M47 -48H60V48H47" fill="none" stroke="#17354d" stroke-width="2"/>
+      <text x="-27" y="-16">3</text>
+      <text x="27" y="-16">1</text>
+      <text x="-27" y="32">1</text>
+      <text x="27" y="32">2</text>
+    </g>
+  </defs>
+  <g fill="#17354d" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <g font-size="20" font-weight="bold">
+      <text x="217" y="34">Multiply along each diagonal</text>
+      <text x="604" y="34">Halve the area</text>
+    </g>
+    <g transform="translate(112 127)">
+      <path d="M-27 -24L27 24" stroke="#aae1dc" stroke-width="35" stroke-linecap="round"/>
+      <use href="#matrix"/>
+      <text y="88" fill="#155d65">3 × 2 = 6</text>
+    </g>
+    <g transform="translate(322 127)">
+      <path d="M-27 24L27 -24" stroke="#ffd29c" stroke-width="35" stroke-linecap="round"/>
+      <use href="#matrix"/>
+      <text y="88" fill="#984508">1 × 1 = 1</text>
+    </g>
+    <text x="217" y="270" font-weight="bold">Determinant = 6 − 1 = 5</text>
+    <!-- Grid spacing is 50 pixels. The two arrows end at (3, 1) and (1, 2). -->
+    <g transform="translate(504 65)">
+      <path d="M0 0L150 50L200 150L50 100Z" fill="white"/>
+      <path d="M0 0L150 50L50 100Z" fill="#d6efed"/>
+      <path d="M0 0H200M0 50H200M0 100H200M0 150H200M0 0V150M50 0V150M100 0V150M150 0V150M200 0V150"
+            stroke="#c6d6dd" fill="none"/>
+      <path d="M0 0L150 50L200 150L50 100Z" stroke="#155d65" stroke-width="2.5" fill="none"/>
+      <path d="M150 50L50 100" stroke="#984508" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <g font-style="italic" font-size="20">
+        <text x="-15" y="3">O</text>
+        <text x="161" y="38">u</text>
+        <text x="32" y="115">v</text>
+      </g>
+      <text x="67" y="59" font-weight="bold">2.5</text>
+      <text x="133" y="106">2.5</text>
+    </g>
+    <text x="604" y="270" font-weight="bold">Triangle area = 5 ÷ 2 = 2.5</text>
+  </g>
+</svg>

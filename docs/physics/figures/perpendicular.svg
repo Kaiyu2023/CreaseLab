@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="280" viewBox="0 0 800 280">
+  <title>A clockwise quarter turn on paper</title>
+  <desc>Starting at P, the first arrow runs three squares right and one down. The perpendicular arrow runs one square left and three down. Both have the same length.</desc>
+  <rect width="800" height="280" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="19" fill="#17354d">
+    <g transform="translate(148 64)">
+      <path d="M-88 -44H176V176H-88Z" fill="white"/>
+      <path d="M-88 -44H176M-88 0H176M-88 44H176M-88 88H176M-88 132H176M-88 176H176
+               M-88 -44V176M-44 -44V176M0 -44V176M44 -44V176M88 -44V176M132 -44V176M176 -44V176"
+            fill="none" stroke="#cad7e0"/>
+      <path d="M0 0H132V44M0 0H-44V132" fill="none" stroke="#526c81" stroke-width="2" stroke-dasharray="5 5"/>
+      <g transform="rotate(18.43495)">
+        <path d="M0 0H129" stroke="#155d65" stroke-width="4"/>
+        <path d="M139.14 0L124 -7V7Z" fill="#155d65"/>
+        <path d="M0 0V129" stroke="#a64206" stroke-width="4"/>
+        <path d="M0 139.14L-7 124H7Z" fill="#a64206"/>
+        <path d="M16 0V16H0" fill="none" stroke="#17354d" stroke-width="2"/>
+      </g>
+      <circle r="4"/>
+      <text x="-7" y="-10" font-style="italic">P</text>
+      <text x="142" y="52" font-style="italic" font-weight="bold" fill="#155d65">u</text>
+      <text x="-67" y="142" font-style="italic" font-weight="bold" fill="#a64206">n</text>
+    </g>
+    <g transform="translate(370 56)">
+      <text font-size="22" font-weight="bold">Turn 90° clockwise</text>
+      <text y="47" font-weight="bold" fill="#155d65">u = (3, 1)</text>
+      <text y="74">3 squares right, 1 down</text>
+      <text y="122" font-weight="bold" fill="#a64206">n = (−1, 3)</text>
+      <text y="149">1 square left, 3 down</text>
+    </g>
+  </g>
+</svg>

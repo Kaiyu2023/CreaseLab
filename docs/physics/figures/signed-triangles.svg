@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="306" viewBox="0 0 800 306">
+  <title>Adding signed triangles on A4 paper</title>
+  <desc>The two triangles follow their shared diagonal in opposite directions. The resulting outline follows O, u, v, w and returns to O.</desc>
+  <rect width="800" height="306" fill="#f7fafc"/>
+  <defs>
+    <path id="arrow" d="M8 0L-6 -6V6Z"/>
+    <!-- Local coordinates in millimetres, measured from the front left. -->
+    <g id="sheet">
+      <rect width="297" height="210" fill="white" stroke="#a2b5c3" stroke-width="1.5"/>
+      <path d="M314 0H0V227" fill="none" stroke="#17354d" stroke-width="2"/>
+      <use href="#arrow" transform="translate(314 0)"/>
+      <use href="#arrow" transform="translate(0 227) rotate(90)"/>
+      <g font-style="italic" font-size="20">
+        <text x="-15" y="-6">O</text>
+        <text x="335" y="6">x</text>
+        <text x="-17" y="229">y</text>
+      </g>
+    </g>
+    <g id="triangle">
+      <g stroke="#155d65" stroke-width="2.5" stroke-linejoin="round" fill="#155d65">
+        <path d="M0 0L240 80L140 180Z" fill="#d6efed"/>
+        <use href="#arrow" transform="translate(190 130) rotate(135)" stroke="none"/>
+        <circle cx="0" cy="0" r="3"/>
+        <circle cx="240" cy="80" r="3"/>
+        <circle cx="140" cy="180" r="3"/>
+      </g>
+      <g font-style="italic" font-size="21" font-weight="bold">
+        <text x="257" y="85">u</text>
+        <text x="151" y="201">v</text>
+      </g>
+    </g>
+  </defs>
+  <g fill="#17354d" font-family="Arial, sans-serif" text-anchor="middle" font-size="18">
+    <g font-size="20" font-weight="bold">
+      <text x="200" y="28">Two triangle boundaries</text>
+      <text x="600" y="28">One outer boundary</text>
+    </g>
+    <g transform="translate(45 57)">
+      <use href="#sheet"/>
+      <path d="M0 0L140 180L48 153Z" fill="#ffe2be" stroke="#155d65" stroke-width="2.5" stroke-linejoin="round"/>
+      <use href="#triangle"/>
+      <text x="38" y="174" font-style="italic" font-size="21" font-weight="bold">w</text>
+      <g fill="#155d65">
+        <circle cx="48" cy="153" r="3"/>
+        <use href="#arrow" transform="translate(120 40) rotate(18.435)"/>
+        <use href="#arrow" transform="translate(94 166.5) rotate(-163.64)"/>
+        <use href="#arrow" transform="translate(24 76.5) rotate(-107.42)"/>
+      </g>
+      <g transform="translate(70 90) rotate(52.125)" fill="#984508">
+        <path d="M29 -12H-29M-29 12H29" stroke="#984508" stroke-width="2.5"/>
+        <use href="#arrow" transform="translate(-29 -12) rotate(180)"/>
+        <use href="#arrow" transform="translate(29 12)"/>
+      </g>
+    </g>
+    <g transform="translate(445 57)">
+      <use href="#sheet"/>
+      <path d="M0 0L240 80L140 180L48 153Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#155d65">
+        <circle cx="0" cy="0" r="3"/>
+        <circle cx="240" cy="80" r="3"/>
+        <circle cx="140" cy="180" r="3"/>
+        <circle cx="48" cy="153" r="3"/>
+        <use href="#arrow" transform="translate(120 40) rotate(18.435)"/>
+        <use href="#arrow" transform="translate(190 130) rotate(135)"/>
+        <use href="#arrow" transform="translate(94 166.5) rotate(-163.64)"/>
+        <use href="#arrow" transform="translate(24 76.5) rotate(-107.42)"/>
+      </g>
+      <g font-style="italic" font-size="21" font-weight="bold">
+        <text x="257" y="85">u</text>
+        <text x="151" y="201">v</text>
+        <text x="38" y="174">w</text>
+      </g>
+    </g>
+  </g>
+</svg>

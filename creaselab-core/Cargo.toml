@@ -1,0 +1,4 @@
+[package]
+name = "creaselab-core"
+version.workspace = true
+edition.workspace = true
