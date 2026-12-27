@@ -738,4 +738,4 @@ moves it forwards by 6.96 mm, while folding moves it forwards by 1.83 mm.
 
 </details>
 
-[Return to the experiment](../../README.md)
+[Next chapter · From a flat pattern to a glider](02-parametric-glider.md) · [Return to the experiment](../../README.md)

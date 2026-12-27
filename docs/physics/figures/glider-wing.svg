@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+  <title>Measuring the right wing</title>
+  <desc>A and D bound the 160 mm root. B and C bound the 52 mm tip. Positive y points aft. The wing is drawn at two pixels per millimetre.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a3430a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="420" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d" stroke-linejoin="round">
+    <path d="M285 57L529 247V351L285 377Z" fill="#d6efed" stroke="#155d65" stroke-width="3"/>
+    <path d="M285 57V23M529 247V23M285 57H135M285 377H135M529 247H680M529 351H680" fill="none" stroke="#7894a7" stroke-width="1.4" stroke-dasharray="5 5"/>
+    <path d="M285 30H529" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="407" y="21" font-weight="bold" fill="#a3430a">Half-span 122 mm</text>
+    <path d="M149 57V377" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="84" y="210" font-weight="bold" fill="#a3430a">Root</text>
+    <text x="84" y="234" fill="#a3430a">160 mm</text>
+    <path d="M665 247V351" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="722" y="293" font-weight="bold" fill="#a3430a">Tip</text>
+    <text x="722" y="317" fill="#a3430a">52 mm</text>
+    <path d="M665 57V245" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="722" y="142" font-weight="bold" fill="#a3430a">Sweep</text>
+    <text x="722" y="166" fill="#a3430a">95 mm</text>
+    <path d="M529 57H680" fill="none" stroke="#7894a7" stroke-width="1.4" stroke-dasharray="5 5"/>
+    <text x="266" y="51" font-weight="bold">A</text>
+    <text x="546" y="238" font-weight="bold">B</text>
+    <text x="546" y="373" font-weight="bold">C</text>
+    <text x="266" y="398" font-weight="bold">D</text>
+    <text transform="translate(424 146) rotate(37.91)" font-weight="bold">Leading edge</text>
+    <text transform="translate(407 393) rotate(-6.08)" font-weight="bold">Trailing edge</text>
+    <path d="M285 57H360M285 57V132" fill="none" stroke="#a3430a" stroke-width="2.4"/>
+    <path d="M351 52L361 57L351 62M280 123L285 133L290 123" fill="none" stroke="#a3430a" stroke-width="2.4"/>
+    <text x="374" y="64" font-weight="bold" fill="#a3430a">x</text>
+    <text x="267" y="141" font-weight="bold" fill="#a3430a">y</text>
+  </g>
+</svg>

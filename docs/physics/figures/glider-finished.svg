@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="470" viewBox="0 0 800 470">
+  <title>Underside and front section of the folded glider</title>
+  <desc>The centre crease sits 12 mm below the two wing roots. At 120 mm aft both wings extend all the way to their tips. The two vertical layers coincide.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a3430a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="470" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d" stroke-linejoin="round">
+    <text x="400" y="29" font-weight="bold">Assembled glider   ·   looking up from below</text>
+    <!-- Oblique view in mm. The screen maps (x,y,z) to (320+2x+y,238-y+2z). -->
+    <g transform="matrix(2 0 1 -1 320 238)" stroke="#155d65" stroke-width="1.6">
+      <path d="M0 0L-122 95V147L0 160Z" fill="#d6efed"/>
+      <path d="M0 0L122 95V147L0 160Z" fill="#c8ddfa"/>
+    </g>
+    <path d="M320 238L480 78V102L320 262Z" fill="#ffcf92" stroke="#a3430a" stroke-width="2"/>
+    <path d="M391 180L462 233H512" fill="none" stroke="#a3430a" stroke-width="1.8"/>
+    <text x="521" y="239" font-weight="bold" text-anchor="start" fill="#a3430a">Two layers</text>
+    <text x="272" y="256" font-weight="bold">Nose</text>
+    <text x="499" y="70" font-weight="bold">Rear</text>
+    <path d="M35 284H765" fill="none" stroke="#b6c7d3" stroke-width="1.5"/>
+    <text x="400" y="317" font-weight="bold">Front section at 120 mm aft   ·   true proportions</text>
+    <path d="M95 356H705" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="400" y="349" font-weight="bold" fill="#a3430a">244 mm</text>
+    <path d="M95 382H400" fill="none" stroke="#155d65" stroke-width="4"/>
+    <path d="M400 382H705" fill="none" stroke="#2458a0" stroke-width="4"/>
+    <path d="M400 382V412" fill="none" stroke="#a3430a" stroke-width="5"/>
+    <path d="M400 412H459M435 382V412" fill="none" stroke="#a3430a" stroke-width="1.6"/>
+    <path d="M435 382V412" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="466" y="417" font-weight="bold" text-anchor="start" fill="#a3430a">12 mm</text>
+    <path d="M400 413V451" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="380" y="451" font-weight="bold" fill="#a3430a">z</text>
+    <path d="M705 382H753" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="766" y="388" font-weight="bold" fill="#a3430a">x</text>
+  </g>
+</svg>

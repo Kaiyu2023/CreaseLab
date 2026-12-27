@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="458" viewBox="0 0 800 458">
+  <title>How the two strips end up below the wing</title>
+  <desc>A flat centre fold places the original right wing on top. Open the lower wing down and upper wing up, then orient the keel downwards. Schematic front sections.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a3430a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="458" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d" stroke-linejoin="round">
+    <text x="400" y="27" font-weight="bold">Looking aft along the creases   ·   gaps exaggerated</text>
+    <text x="197" y="64" font-weight="bold">1   Fold the right half over</text>
+    <text x="600" y="64" font-weight="bold">2–3   Open the wings</text>
+    <path d="M43 195H159" fill="none" stroke="#155d65" stroke-width="5"/>
+    <path d="M159 195H202" fill="none" stroke="#a3430a" stroke-width="5"/>
+    <path d="M202 195H245" fill="none" stroke="#2458a0" stroke-width="5"/>
+    <path d="M245 195H361" fill="none" stroke="#698496" stroke-width="4" stroke-dasharray="7 5"/>
+    <path d="M299 182A98 98 0 0 0 105 182" fill="none" stroke="#a3430a" stroke-width="2.6" marker-end="url(#arrow)"/>
+    <text x="202" y="133" font-weight="bold" fill="#a3430a">180°</text>
+    <text x="99" y="224">Left</text>
+    <text x="301" y="224">Right</text>
+    <circle cx="202" cy="195" r="5" fill="#17354d"/>
+    <path d="M460 153H580M460 165H580" fill="none" stroke="#8296a5" stroke-width="3" stroke-dasharray="6 5"/>
+    <path d="M580 165H640" fill="none" stroke="#a3430a" stroke-width="5"/>
+    <path d="M580 153H640" fill="none" stroke="#2458a0" stroke-width="5"/>
+    <path d="M640 153Q652 159 640 165" fill="none" stroke="#17354d" stroke-width="3"/>
+    <path d="M580 165V237" fill="none" stroke="#155d65" stroke-width="5"/>
+    <path d="M580 153V81" fill="none" stroke="#2458a0" stroke-width="5"/>
+    <path d="M519 147A55 55 0 0 1 574 92" fill="none" stroke="#a3430a" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <path d="M519 171A55 55 0 0 0 574 226" fill="none" stroke="#a3430a" stroke-width="2.4" marker-end="url(#arrow)"/>
+    <text x="480" y="109" font-weight="bold" fill="#a3430a">90°</text>
+    <text x="480" y="221" font-weight="bold" fill="#a3430a">90°</text>
+    <text x="595" y="98" font-weight="bold" text-anchor="start" fill="#2458a0">Right</text>
+    <text x="595" y="232" font-weight="bold" text-anchor="start" fill="#155d65">Left</text>
+    <text x="670" y="165" font-weight="bold" text-anchor="start">Keel</text>
+    <path d="M40 262H760" fill="none" stroke="#b6c7d3" stroke-width="1.6"/>
+    <text x="400" y="296" font-weight="bold">4   Turn the whole model clockwise</text>
+    <path d="M176 344H394" fill="none" stroke="#155d65" stroke-width="5"/>
+    <path d="M406 344H624" fill="none" stroke="#2458a0" stroke-width="5"/>
+    <path d="M394 344V404" fill="none" stroke="#a3430a" stroke-width="5"/>
+    <path d="M406 344V404" fill="none" stroke="#2458a0" stroke-width="5"/>
+    <path d="M394 404Q400 416 406 404" fill="none" stroke="#17354d" stroke-width="3"/>
+    <text x="267" y="374" font-weight="bold" fill="#155d65">Left wing</text>
+    <text x="533" y="374" font-weight="bold" fill="#2458a0">Right wing</text>
+    <text x="400" y="438">Centre fold at the bottom</text>
+  </g>
+</svg>
