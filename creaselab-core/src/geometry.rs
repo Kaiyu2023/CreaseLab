@@ -1,6 +1,7 @@
 use crate::{Error, finite};
 
-/// Position in millimetres from the front left, x rightwards and y rearwards.
+/// Position in millimetres, x rightwards and y rearwards. The origin is
+/// the front left on stock and the leading root on an assembled glider.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Point {
     /// Lateral coordinate.

@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod geometry;
+pub mod glider;
 mod mass;
 mod paper;
 
@@ -16,6 +17,16 @@ pub enum Error {
     NonFinite,
     /// Width and length must both be positive and finite.
     InvalidDimensions,
+    /// Named span or chord is zero or negative.
+    InvalidGliderDimension(&'static str),
+    /// The template only sweeps rearwards or straight out.
+    ForwardSweep,
+    /// The template supports conventional taper and equal chords.
+    ReverseTaper,
+    /// The span and both keel strips exceed landscape A4 width.
+    PatternTooWide,
+    /// The root or the swept tip exceeds landscape A4 length.
+    PatternTooLong,
     /// Grammage must be positive and finite.
     InvalidGrammage,
     /// A reflection axis needs two distinct points.
@@ -33,6 +44,15 @@ impl std::fmt::Display for Error {
         f.write_str(match self {
             Self::NonFinite => "non-finite coordinate or calculation",
             Self::InvalidDimensions => "expected positive finite sheet dimensions in mm",
+            Self::InvalidGliderDimension(name) => {
+                return write!(f, "{name} must be positive in mm");
+            }
+            Self::ForwardSweep => "sweep offset must be at least 0 mm",
+            Self::ReverseTaper => "tip chord must not exceed root chord in this template",
+            Self::PatternTooWide => "span plus 24 mm of keel must fit within 297 mm",
+            Self::PatternTooLong => {
+                "root chord and sweep plus tip chord must each fit within 210 mm"
+            }
             Self::InvalidGrammage => "expected positive finite grammage in g/m²",
             Self::InvalidLine => "reflection requires distinct line endpoints",
             Self::DegeneratePolygon => {
