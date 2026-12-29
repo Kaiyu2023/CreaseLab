@@ -23,6 +23,16 @@ Limit the initial geometry engine to operations supported by one template. Repor
 
 An unsupported fold sequence remains unresolved. The initial engine makes no general claim about folding an arbitrary silhouette.
 
+### What belongs to a template?
+
+The first A4 glider is one parametric template. Its wing roots coincide after folding, its two keel strips hang vertically and its hinge angles are fixed. The template can place those panels directly. Keep assumptions about panel count, symmetry, coincident roots and fold angles inside the template. A future 20 mm wide fuselage could put the roots at $x=-10$ mm and $x=10$ mm. An inclined side panel could also contribute to the horizontal projection.
+
+Each design declares an aircraft origin, axes and units. The first glider measures from the leading root, with $x$ right, $y$ aft and $z$ down. Keep sheet coordinates separate. Shared geometry works with points, polygons and transforms in named frames. Mass accounting uses the assembled pieces and attachments, regardless of their role in the aircraft.
+
+For later layouts, give each rigid panel a flat shape in local coordinates and a pose in the aircraft frame. Embed a local point as $p=(u,v,0)$ and place it at $Rp+t$. For a fold, express the point $p$ and a point $q$ on the crease in the same frame. Rotate the offset and restore the pivot with $p'=q+R(p-q)$. Choose the rotation axis along the crease and specify which side moves. A point on the crease must stay fixed.
+
+The same placement maps a panel's mass centre. Split at each hinge, transform each centre separately, then take the mass-weighted mean in the common frame. Count every retained layer once, even when two layers coincide. The first template can use its fixed poses until another layout needs general 3D transforms. Arbitrary fold sequences remain a separate problem.
+
 ## 2. One core, two hosts
 
 ```mermaid
@@ -50,6 +60,18 @@ The proposed Rust library owns geometry, units, dynamics, scoring and constraint
 - **Native CLI.** Read versioned JSON, parallelise independent candidates in a bounded pool and collect results in stable order. Write machine-readable results to standard output and diagnostics to standard error. Return individual errors in a batch without discarding valid cases.
 - **Browser.** Run the same library compiled for [WebAssembly](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). Keep TypeScript in the editor and transport layer. Send a candidate batch per call, return summaries first and request sampled paths only for selected designs. Ignore stale responses after an edit.
 - **AI access.** The CLI is the first integration point. A later MCP adapter can expose the same operations. Generating suggestions is optional. Opening, editing, simulating and exporting a design must work without a model service.
+
+### Numerical precision and tolerances
+
+Accept decimal dimensions in millimetres. Use Rust `f64` for geometry, rotations, mass properties, aerodynamic calculations and integration on both hosts. An integer micrometre grid can represent specified input steps, but even a triangle centroid can fall between grid points. Keep intermediate positions at full precision across folds. Round copies for display or fabrication export at the requested resolution.
+
+| Decision | Rule |
+| --- | --- |
+| Numerical accuracy | Reject non-finite inputs and check the constructed geometry. A positive width can disappear when added to a larger coordinate. Use quantity-specific absolute and relative tolerances for approximate test comparisons. |
+| Geometric validity | Check for collapsed edges and self-intersections. Specify any snapping distance in model units. For ambiguous orientation or intersection decisions, use robust predicates or report uncertainty. Machine epsilon alone supplies no physical distance threshold. |
+| Fabrication limits | Check printer margins, cut spacing and fold clearance against the chosen process. Report a manufacturing constraint separately from a numerical failure. |
+
+Keep polygon and mass calculations independent of the template. Test them against hand-derived triangle or trapezoid moments and exact integer or rational examples where possible. For the first glider, a 160 mm root, 52 mm tip and 54 mm sweep align the chord midpoints at 80 mm. With uniform stock and no attachments, symmetry places the balance there. This checks the result independently of the polygon algorithm.
 
 ### Compute budget
 
@@ -101,6 +123,12 @@ The proposed CLI operations are `validate`, `simulate`, `test`, `compare` and `e
 **Aerodynamic inputs.** Compute relative velocity from ground velocity minus wind. Use air density and relative speed to compute dynamic pressure. For the pitch model, derive angle of attack from body attitude and the air-relative flight path. A replaceable coefficient model supplies lift, drag and pitching moment with an explicit reference area, chord, moment origin and validity range. Translate the moment to the centre of mass once. A pressure-centre model and a reference moment must never count the same torque twice.
 
 **Capability limits.** A fixed-angle baseline can screen changes in wing area, span and mass. It cannot rank ballast positions for stability. It may also be insensitive to sweep at fixed area and span. The evaluator must describe those limits. The next model adds pitch, pitch damping and a bounded dependence on angle of attack. Its initial state includes attitude and angular rate. Exclude large departures from the flight plane from planar accuracy claims.
+
+### Which area does a calculation use?
+
+- **Material area** counts every retained layer. Use it with the stock's grammage to calculate paper mass.
+- **Projected union area** measures the footprint on a specified plane. A flat panel of area $S$ with unit normal $n$ projects to $S|n \cdot k|$ on a plane with unit normal $k$. Count overlapping footprints once. The first glider's two wing areas add directly because their interiors do not overlap and the vertical keel projects to a line.
+- **Aerodynamic reference area** follows the convention of the coefficient model. Record that convention with its chord and moment origin. Two stacked wings can share a footprint while both carry aerodynamic loads.
 
 ### A scale check before importing coefficients
 
