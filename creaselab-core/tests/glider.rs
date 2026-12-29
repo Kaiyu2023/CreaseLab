@@ -120,10 +120,25 @@ fn sweep_moves_mass_aft_without_adding_paper() {
     close(swept.material_mm2, straight.material_mm2);
     close(swept.projected_mm2, straight.projected_mm2);
     close(swept.mass.grams(), straight.mass.grams());
+    // Chapter 2, “Predict the effect of any change in sweep”.
     close(
         swept.mass.centre().y - straight.mass.centre().y,
-        34.3361163479666,
+        3_059_760.0 / 89_112.0,
     );
+}
+
+#[test]
+fn fore_aft_symmetry_places_the_balance_halfway_along_the_root() {
+    let g = Design {
+        sweep_mm: 54.0,
+        ..Design::default()
+    }
+    .build()
+    .unwrap();
+    // Both chords and the keel share the same midpoint in the aircraft frame.
+    // 160 / 2 = 54 + 52 / 2 = 80 mm aft of the leading root.
+    close(g.mass.centre().x, 0.0);
+    close(g.mass.centre().y, 80.0);
 }
 
 #[test]
