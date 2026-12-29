@@ -2,7 +2,7 @@
 
 **Design a paper aircraft by hand, let an AI agent try variations, then test the best ideas with a real flight.**
 
-*Phase 1.1 · The native CLI calculates paper area, mass and balance. The editor and flight models remain planned.*
+*Phase 1.2 · Calculate area, mass and balance for a parametric A4 glider and the corner experiment. The editor and flight models remain planned.*
 
 ## Would you cut the corners or fold them?
 
@@ -10,7 +10,7 @@ Take two sheets of A4 paper. At each rear corner, mark 70 mm along both edges an
 
 On 80 g/m² paper, the folded version keeps **0.392 g** of material that the cut version loses. That material now sits somewhere else on the wing. Where will the aircraft balance? Which one will stay in the air longer? A drawing of the outline alone cannot tell us.
 
-CreaseLab starts with how the aircraft is made. The same instructions drive the drawing, the mass calculation and the printable pattern. Flight tests tell us which predictions we can trust.
+CreaseLab starts with how the aircraft is made. The same instructions define the geometry and mass calculation. Future drawing and print tools can reuse them. Flight tests will tell us which predictions we can trust.
 
 **Try it on paper.** If you halve both 70 mm lengths, how much mass will cutting remove? Make a prediction before you check the answer.
 
@@ -35,7 +35,27 @@ The CLI takes no arguments. It compares an intact landscape A4 sheet with the cu
 
 [Work through the geometry and mass calculations](docs/physics/01-geometry-and-mass.md)
 
-The platform-independent library uses the Rust standard library and double precision. It checks simple polygons without holes and models only the two flat folds in this experiment. The edge checks use floating-point arithmetic and can lose precision for nearly collinear vertices or extreme coordinates.
+## Compare two gliders
+
+How far will the balance point move if you sweep the tips back by 95 mm while keeping the same chords and span?
+
+~~~sh
+cargo run --release -p creaselab-core --example glider
+~~~
+
+Both designs span 244 mm and have 160 mm root and 52 mm tip chords. Each uses 29,704 mm² of 80 g/m² paper (2.37632 g), including the two 12 mm strips that form the vertical keel. The wings cover 25,864 mm² from above. The centre of mass moves from 60.48 to 94.82 mm aft of the leading edge at the root. Lateral position is zero on the aircraft centreline.
+
+![Top views at zero and 95 mm sweep, with the two balance points marked.](docs/physics/figures/glider-balance.svg)
+
+Change the four fields of [`glider::Design`](creaselab-core/src/glider.rs) in the [Rust example](creaselab-core/examples/glider.rs) and call `build()` again. The result links the sheet, cut boundary, creases and four flat panels to their folded positions, projected coordinates, mass properties and waste.
+
+This template supports unswept or rearward-swept wings with a tip chord no greater than the root chord. Sheet fit allows edge contact. Printer margins, the ability to hold the folds, stability and flight performance remain untested.
+
+[Chapter 2 · From a flat pattern to a glider](docs/physics/02-parametric-glider.md)
+
+## Check the implementation
+
+The platform-independent library uses the Rust standard library and double precision. It checks simple polygons without holes. The edge checks use floating-point arithmetic and can lose precision for nearly collinear vertices or extreme coordinates.
 
 To check the workspace and compile the library for WebAssembly, run
 

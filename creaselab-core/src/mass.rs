@@ -1,6 +1,6 @@
 use crate::{Error, Point};
 
-/// Mass and balance point in a common sheet frame.
+/// Mass and balance point in a common horizontal frame.
 #[derive(Debug, Clone, Copy)]
 pub struct MassProperties {
     grams: f64,

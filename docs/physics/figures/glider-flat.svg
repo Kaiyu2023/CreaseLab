@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="538" viewBox="0 0 800 538">
+  <title>The centred pattern before folding</title>
+  <desc>The retained paper is 268 mm wide and 160 mm long. The three creases lie at X coordinates 136.5, 148.5 and 160.5 mm.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a3430a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="538" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d" stroke-linejoin="round">
+    <text x="400" y="29" font-weight="bold">Landscape A4   ·   297 × 210 mm</text>
+    <path d="M103 62H697V482H103Z" fill="#e7edf2" stroke="#70899b" stroke-width="2"/>
+    <path d="M132 302L376 112H424L668 302V406L424 432H376L132 406Z" fill="#d6efed" stroke="#155d65" stroke-width="3"/>
+    <path d="M376 112H424V432H376Z" fill="#ffdbad" stroke="none" stroke-width="0"/>
+    <path d="M376 112V432M424 112V432" fill="none" stroke="#2458a0" stroke-width="2" stroke-dasharray="9 5"/>
+    <path d="M400 112V432" fill="none" stroke="#a3430a" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <path d="M103 62V146" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M103 62H187" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)"/>
+    <circle cx="103" cy="62" r="4" fill="#17354d"/>
+    <text x="201" y="68" font-weight="bold" fill="#a3430a">X</text>
+    <text x="84" y="154" font-weight="bold" fill="#a3430a">Y</text>
+    <text x="71" y="50">(0, 0)</text>
+    <path d="M400 63V111" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="449" y="93" fill="#a3430a">25 mm</text>
+    <text x="261" y="321" font-weight="bold" fill="#155d65">Left wing</text>
+    <text x="539" y="321" font-weight="bold" fill="#155d65">Right wing</text>
+    <text x="579" y="150" font-weight="bold" fill="#51677c">Waste</text>
+    <path d="M104 350H131" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <path d="M103 350H84" fill="none" stroke="#a3430a" stroke-width="1.6"/>
+    <text x="78" y="356" text-anchor="end" fill="#a3430a">14.5 mm</text>
+    <path d="M132 407V465M668 407V465" fill="none" stroke="#7894a7" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M132 458H668" fill="none" stroke="#a3430a" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+    <text x="400" y="451" font-weight="bold" fill="#a3430a">Flat width 268 mm</text>
+    <path d="M87 511H132" fill="none" stroke="#155d65" stroke-width="3"/>
+    <text x="143" y="517" font-weight="bold" text-anchor="start" fill="#155d65">Cut</text>
+    <path d="M229 511H274" fill="none" stroke="#2458a0" stroke-width="2.5" stroke-dasharray="9 5"/>
+    <text x="285" y="517" font-weight="bold" text-anchor="start" fill="#2458a0">Root folds</text>
+    <path d="M443 511H488" fill="none" stroke="#a3430a" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="499" y="517" font-weight="bold" text-anchor="start" fill="#a3430a">Centre fold</text>
+  </g>
+</svg>

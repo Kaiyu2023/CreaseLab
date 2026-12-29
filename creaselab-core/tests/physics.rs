@@ -155,3 +155,31 @@ fn invalid_geometry_fails() {
         assert_eq!(Polygon::new(boundary).unwrap_err(), Error::SelfIntersection);
     }
 }
+
+#[test]
+fn folding_only_the_left_rear_corner_shifts_both_coordinates() {
+    let sheet = Sheet::new(297., 210., Grammage::new(80.).unwrap()).unwrap();
+    let (a, b) = (p(0., 140.), p(70., 210.));
+    let boundary = [p(0., 0.), p(297., 0.), p(297., 210.), b, a];
+    let fixed = sheet
+        .grammage
+        .properties(&Polygon::new(&boundary).unwrap())
+        .unwrap();
+    let flap = [a, b, p(0., 210.).reflected(a, b).unwrap()];
+    let moving = sheet
+        .grammage
+        .properties(&Polygon::new(&flap).unwrap())
+        .unwrap();
+    let folded = MassProperties::combine(&[fixed, moving]).unwrap();
+
+    // The flap trades halves of a 70 mm square. In each axis the two
+    // centroids are 1/3 and 2/3 of a leg from the outside corner.
+    let q = p(70. / 3., 210. - 70. / 3.);
+    let final_centre = p(140. / 3., 210. - 140. / 3.);
+    let fraction = (70. * 70. / 2.) / (297. * 210.);
+    close(folded.grams(), 4.9896);
+    same_point(
+        folded.centre(),
+        p(148.5, 105.) + (final_centre - q) * fraction,
+    );
+}

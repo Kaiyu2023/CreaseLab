@@ -1,6 +1,6 @@
 use crate::{Error, finite};
 
-/// Position in millimetres from the front left, x rightwards and y rearwards.
+/// Position in millimetres in the frame specified by the caller.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Point {
     /// Lateral coordinate.

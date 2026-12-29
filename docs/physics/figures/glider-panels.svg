@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <title>Panel identities and vertex order</title>
+  <desc>Both wings have a half-span of 122 mm. The strips are each 12 mm wide. Dots mark material centroids and numbers show vertex indices on two adjacent panels.</desc>
+  <rect width="800" height="480" fill="#f7fafc"/>
+  <g font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#17354d" stroke-linejoin="round">
+    <text x="400" y="30" font-weight="bold">Four panels   ·   gaps added only for clarity</text>
+    <path d="M68 259L312 69V389L68 363Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5"/>
+    <path d="M488 69L732 259V363L488 389Z" fill="#d6efed" stroke="#155d65" stroke-width="2.5"/>
+    <path d="M350 69H374V389H350Z" fill="#ffdbad" stroke="#a3430a" stroke-width="2.5"/>
+    <path d="M426 69H450V389H426Z" fill="#c8ddfa" stroke="#2458a0" stroke-width="2.5"/>
+    <text x="190" y="418" font-weight="bold">Left wing</text>
+    <text x="610" y="418" font-weight="bold">Right wing</text>
+    <text x="400" y="418" font-weight="bold">Keel strips</text>
+    <circle cx="210.717" cy="263.038" r="5" fill="#17354d"/>
+    <circle cx="362" cy="229" r="5" fill="#17354d"/>
+    <circle cx="438" cy="229" r="5" fill="#17354d"/>
+    <circle cx="589.283" cy="263.038" r="5" fill="#17354d"/>
+    <text x="51" y="253" font-weight="bold" fill="#2458a0">0</text>
+    <text x="312" y="59" font-weight="bold" fill="#2458a0">1</text>
+    <text x="312" y="411" font-weight="bold" fill="#2458a0">2</text>
+    <text x="51" y="380" font-weight="bold" fill="#2458a0">3</text>
+    <text x="343" y="59" font-weight="bold" fill="#2458a0">0</text>
+    <text x="381" y="59" font-weight="bold" fill="#2458a0">1</text>
+    <text x="389" y="387" font-weight="bold" fill="#2458a0">2</text>
+    <text x="335" y="387" font-weight="bold" fill="#2458a0">3</text>
+    <circle cx="230" cy="455" r="5" fill="#17354d"/>
+    <text x="244" y="461" text-anchor="start">Centroid of each flat panel</text>
+  </g>
+</svg>
